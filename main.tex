@@ -1,0 +1,2776 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,booktabs,array,microtype}
+\usepackage[margin=1.08in,letterpaper]{geometry}
+\usepackage{xcolor}
+\definecolor{navy}{RGB}{23,65,101}
+\usepackage[bookmarksnumbered,colorlinks,allcolors=navy,pdfauthor={Xulei Sun},pdftitle={An interacting conformal quantum field theory from a critical three-dimensional lattice model}]{hyperref}
+\usepackage{enumitem}
+\setlist{itemsep=2pt,topsep=4pt}
+\setlength{\emergencystretch}{2em}
+\allowdisplaybreaks[2]
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\numberwithin{equation}{section}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\E}{\mathbb E}
+\newcommand{\T}{\mathbb T}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\cZ}{\mathcal Z}
+\newcommand{\wk}[1]{{:}#1{:}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\vp}{\varphi}
+\newcommand{\bg}{\bar g}
+\newcommand{\dt}{{d_{\rm m}}}
+\newcommand{\wh}{\widehat}
+\newcommand{\wt}{\widetilde}
+\newcommand{\vv}{\mathbf v}
+\newcommand{\ww}{\mathbf w}
+\newcommand{\HS}{{h_*}}
+\newcommand{\dd}{\,\mathrm d}
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator{\Var}{Var}
+\DeclareMathOperator{\diam}{diam}
+\newcommand{\on}{\operatorname}
+\newcommand{\Qb}{\square}
+\newcommand{\et}{{\eta_0}}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cI}{\mathcal I}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\lat}{\mathrm{lat}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{doi:#1}}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\hexref}[1]{\href{https://hexagonmath.org/abs/#1}{Hexagon #1}}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\proj}{\mathsf P}
+\newcommand{\quo}{\mathsf Q}
+\newcommand{\cub}{\mathcal C}
+\newcommand{\scal}{\mathsf d}
+\newcommand{\St}{\mathfrak S}
+\title{An interacting conformal quantum field theory\\
+from a critical three-dimensional lattice model}
+\author{Xulei Sun\\[3pt]\small Yale University\\[-1pt]
+\small\href{mailto:xulei.sun@yale.edu}{\texttt{xulei.sun@yale.edu}}}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+The three-dimensional lattice $\vp^4$ model with kinetic energy
+$(-\Delta_{\Z^3})^{(3+\eps)/4}$ has a unique tempered Gibbs state at criticality.
+Its rescaled field converges in law to the conformally invariant long-range field constructed in \cite{P}.
+This holds for sufficiently small $\eps>0$ and all $0<g<g_0$ with $g_0$ independent of $\eps$.
+We prove reflection positivity and reconstruct a scalar Wightman field in $2+1$ dimensions.
+The field is non-Gaussian and carries a unitary action of the universal cover of the connected conformal group.
+We bound the dilation spectrum by following local insertions under changes of scale.
+The bounds give clustering and exclude a local conformal stress tensor.
+\end{abstract}
+
+\section{From a lattice to a quantum field}
+
+At a continuous phase transition one expects the fluctuations in a large sample,
+viewed on the scale of the sample, to approach a conformal quantum field theory.
+Even the meaning of this prediction involves two limits. One first needs a critical
+state on the infinite lattice. One must then show that its averages on larger
+and larger scales have a common limiting law. In three dimensions a further
+question arises. Does that law give a relativistic theory on a positive Hilbert
+space, with the conformal symmetries acting unitarily?
+
+We answer these questions for a long-range interaction. The power in the
+kinetic energy can be varied continuously. We choose it so that the quartic
+interaction grows slowly under a change of length. This gives access to an
+interacting fixed point near the Gaussian one. Throughout, interaction means
+that the reconstructed scalar is not a generalized free field.
+
+There are several results close to this problem. Lohmann, Slade and Wallace
+\cite[Theorem 1.1]{LSW} obtained the critical two-point power on the lattice in a
+weak-coupling interval. Duch, Gubinelli and Rinaldi \cite[Theorem 1.1]{DGR}
+constructed reflection-positive non-Gaussian accumulation points of
+mass-renormalized approximations of the fractional model for positive mass
+parameter. In the continuum, \cite{P}, hereafter P, identifies a critical
+probability law and proves the conformal covariance of its correlations.
+The convergence of the entire critical lattice field to that particular law
+and the positivity of the law are separate questions.
+
+Recent manuscripts also address the nearest-neighbor Ising model in three
+dimensions. Theorem 1.1 of \cite{Ising} claims a conformal scaling limit with a
+local stress tensor. Chang, Liu, Ma and Xu \cite[Theorems 2.7--2.9]{IsingI}
+report Wightman reconstruction for nonzero subsequential limits and
+\cite[Theorem 2.1]{IsingII} a unique conformal limit after normalization.
+The fixed point studied here is nonlocal in the sense of long-range statistical
+mechanics. The distinction can be seen in its spectrum. We are not aware of
+an earlier identification of the critical lattice law below with the field of P.
+
+\subsection{Results}
+
+Use angular frequencies, so the Fourier phase is $-ip\cdot x$ and the
+inverse transform has measure $\dd p/(2\pi)^3$. Put
+\[
+ s=(3+\eps)/4,\qquad \Delta=(3-\eps)/4,\qquad \dt=3-2\Delta=2s .
+\]
+The free continuum covariance $C_\infty(x)=c_\Delta |x|^{-2\Delta}$ has
+multiplier $|p|^{-2s}$. Write $\nu_\eps$ for the law in P, Theorem 1.1,
+with this normalization, and $S_n$ for its moments. Appendix~\ref{inputs}
+states the results we use from P. The thresholds in the following three
+theorems can be taken the same.
+
+\begin{theorem}[Reflection positivity]\label{positive}
+For all sufficiently small $\eps>0$, every affine hyperplane reflection
+$\theta$ and every $F\in L^2(\nu_\eps)$ measurable on one open side,
+\[
+ \E_{\nu_\eps}\overline{F(\theta\vp)}F(\vp)\ge0.
+\]
+The side $\sigma$-algebra is generated, up to completion, by pairings with real smooth
+tests of compact support on that side.
+\end{theorem}
+
+For radial quantization let $\Omega$ be the vacuum, and $e^{-tD}$ the
+operator that shrinks the unit ball by $e^{-t}$. Let $\cub$ be the
+orientation-preserving signed permutation group in three dimensions.
+Denote by $\Pi$ its average, and by $\Pi_f,\Pi_x$ the even projections for
+field reversal and $x\mapsto-x$, respectively. Define
+\[
+ \proj_{\rm a}=\Pi_f\Pi_x(1-\Pi),\qquad
+ \proj_\perp=1-|\Omega\rangle\langle\Omega|,\qquad \et=1/50 .
+\]
+In particular the second parity is central reflection in Euclidean space.
+
+\begin{theorem}[Reconstruction and radial spectrum]\label{qft}
+The $S_n$ satisfy the Osterwalder--Schrader axioms $E0''$, $E1$--$E4$.
+They are real analytic at distinct points. They reconstruct a scalar
+Wightman field in $2+1$ dimensions with unique vacuum and energy-momentum
+spectrum in the closed forward cone. The field is not generalized free.
+The theory carries a strongly continuous unitary representation of
+$\widetilde{\mathrm{SO}}_0(3,2)$ extending its Poincar\'e action, with
+the scalar transformation law of dimension $\Delta$ locally.
+On the radial Hilbert space,
+\begin{equation}\label{gaps}
+ D|_{\proj_\perp\cH}\ge\Delta-\et,\qquad
+ D|_{\proj_{\rm a}\cH}\ge 2\Delta+2-2\et>3 .
+\end{equation}
+There is no local conformal stress tensor generating translations of this
+field in the sense of Section~\ref{stress}.
+\end{theorem}
+
+Let $\mathsf A=(-\Delta_{\Z^3})^s$, where $-\Delta_{\Z^3}$ has symbol
+$\lambda(p)=2\sum_{i=1}^3(1-\cos p_i)$. Set $v=\int_{[-\pi,\pi]^3}
+\lambda(p)^{-s}\dd p/(2\pi)^3$. The lattice spin is denoted by $\phi_z$.
+Use the formal action
+\begin{equation}\label{ham}
+ \tfrac12(\phi,\mathsf A\phi)+
+ \sum_{z\in\Z^3}\big(g\wk{\phi_z^4}_v+\mu\wk{\phi_z^2}_v\big).
+\end{equation}
+Wick ordering at variance $v$ replaces $t^2,t^4$ by $t^2-v,t^4-6vt^2+3v^2$.
+Thus the ordinary potential $g_{\rm conv}t^4/4+\nu_{\rm conv}t^2/2$ has
+$g_{\rm conv}=4g$ and $\nu_{\rm conv}=2\mu-12gv$.
+A Gibbs law satisfies the finite-set conditional equations of
+\eqref{ham}. We use the tempered class of \cite{GPPS}, specified in
+Section~\ref{dlr}.
+
+\begin{theorem}[Critical lattice limit]\label{lattice}
+There is a $g_0>0$ independent of sufficiently small $\eps>0$ such that
+for every $0<g<g_0$ there is a mass $\mu_{\lat}(g)$ with the following
+properties. Above it the zero-field susceptibility is finite. Below it
+the spontaneous magnetization is positive. At this mass there is a unique
+tempered Gibbs law. Its susceptibility is infinite and its spontaneous
+magnetization vanishes. Under this law,
+\begin{equation}\label{weak}
+ X_\Lambda=\Lambda^{\Delta-3}\sum_{z\in\Z^3}\phi_z\delta_{z/\Lambda}
+ \ \Longrightarrow\ \nu_\eps
+ \quad\text{in }\cS'(\R^3),\qquad \Lambda\to\infty
+\end{equation}
+through all positive real scales.
+\end{theorem}
+
+Theorems~\ref{positive} and~\ref{lattice} answer Conjecture 3 and the
+$\vp^4$ part of Conjecture 5 of Abdesselam \cite{Abd} for the law of P.
+
+\subsection{How the limits are related}
+
+\paragraph{Cutoffs and positivity.}
+A Gaussian field with covariance $C_\infty$ has positive reflection form.
+Smoothing it across the plane mixes the two sides. A positive-time test
+then depends on negative-time values, and the usual factorization of the
+interaction fails. Instead we average parallel to the plane. This already
+gives finite point variance, since the singularity has order $2\Delta<2$.
+The interaction on the two halves factors exactly. Positivity holds at
+every cutoff.
+
+There is a price for preserving time support. The field is continuous but
+rough in time, whereas the estimates of P control six derivatives in an
+integral norm. To see where this matters, write the Gaussian field as
+independent contributions from successive length intervals. Integrating
+one interval changes the density of the field still to be integrated.
+This density is recorded as a local potential and a sum over connected
+sets of cubes, called polymers. A polymer carries a function of the field
+on it, called its activity. Contributions on separated polymers multiply.
+The estimates control derivatives of these functions in the remaining
+field and allow exponential growth in the spatial derivatives of that
+field.
+
+All the roughness can be put in the first interval. At its entrance the
+density is just the exponential of a polynomial potential. There is no
+activity to evaluate at the rough field. We estimate the polynomial
+factors by moments of a maximum on a cube. A bounded coloring of the
+cubes suffices to integrate a product of these maxima. At the exit the
+remaining field is smooth and the usual activity estimates apply.
+
+A finite box with periodic boundaries would leave a zero mode. Removing
+it by conditioning would couple the two time halves. We impose an
+antiperiodic boundary condition in one spatial direction. All modes
+then have nonzero spatial momentum, and time is still periodic.
+We integrate down to a fixed number of cubes and do the last low-frequency
+Gaussian integral there. This choice allows both an exact reflection
+argument and a comparison with P, where the last field is set to zero.
+
+\paragraph{What a local observation remembers.}
+To compute a Laplace transform, translate the Gaussian field in all
+intervals below the observation length at once. The translation is
+supported near the test. Collect all polymers meeting this region into
+one distinguished factor, called a mark. In the subsequent integrations
+one can separate a scalar multiple of the unmarked density from the mark
+at each step. The remainder contracts. The sum of the scalars therefore
+depends, to any given accuracy, on only finitely many steps near the
+observation length. The last Gaussian integral affects the vanishing
+remainder. The scalar is the same as in P once the local activities
+approach the same fixed point.
+
+There is a second use of this contraction. Put an observable near the
+center of the unit ball and a second observable outside the ball.
+Shrinking the first by $L^{-k}$ creates $k$ additional steps in which the
+outer observable is absent. The scalar part cancels in a covariance.
+Each of the $k$ steps decreases the rest by at least the power of $L$
+corresponding to $\Delta-\et$. Reflection in the unit sphere turns this
+covariance into a matrix element of $e^{-k(\log L)D}$.
+Its spectral measure is positive when the two observables are reflected
+copies. An upper bound at these discrete times bounds the bottom of
+the spectrum. The first bound gives clustering and hence uniqueness of
+the vacuum in reconstruction.
+
+For the second bound use an even observation, average over central
+reflection and subtract the cubic average. On a small polymer the slow
+terms in the field expansion are a constant, the square and fourth
+power of the field, and a field times a first derivative. The projections
+kill all of them. A traceless symmetric tensor has no cubic invariant,
+so a dimension-three stress tensor would contradict the resulting
+stronger contraction. This implements a distinction familiar in the
+physics of long-range models \cite{PR}. It is consistent with spacelike
+commutativity of the Wightman field.
+
+\paragraph{The lattice and the location of criticality.}
+We decompose the actual inverse lattice kinetic energy into positive
+finite-range covariances. A polynomial of degree $n$ in the nearest-neighbor
+Laplacian has range at most $n$. A periodization in a spectral angle
+produces just such polynomials, following Bauerschmidt \cite{Bau}. The
+large-length covariances approach smooth continuum ones with the
+required amplitude. The continuum decomposition they select differs
+from the one in P. We compare the two by computing a single finite-volume
+Laplace transform in both decompositions. A difference of tuned masses
+would grow until the linear response of this transform detected it.
+
+On rescaling, the lattice becomes a finer mesh in each unit cube.
+We interpolate the fluctuation locally and keep the activity as a function
+of a continuous background. The potential and all local subtractions
+still use mesh sums. Thus a Taylor estimate can use continuous directions
+even when an exact identity only concerns mesh values. An extra field
+derivative gives compactness for evaluating the activities on convergent
+arguments. Every limit seen from a late step is a bounded orbit extending
+in both directions in scale. Contraction identifies it with the fixed point.
+
+Finally the initial quartic coefficient need not start near that point.
+We let the size of the neighborhood used in the estimates follow a scalar
+quadratic recursion. This brings every sufficiently small positive coupling
+into the same regime. The tuning so obtained keeps the field fluctuations
+between volume order and squared-volume order. The Gibbs state theorem
+of \cite{GPPS} and sharpness in \cite{ABF} identify the transition.
+A change of spin amplitude and a local bound on the variation of the
+tuning turn sharpness in inverse temperature into sharpness in mass.
+
+
+\section{Reflection-positive approximations}\label{possec}
+
+Here we prove Theorem~\ref{positive}. We use the block map and the marked
+estimates in Appendix~\ref{inputs}. In particular, the reference Laplace
+functional in Appendix~\ref{refinput} is fixed before we change either cutoff.
+We keep a spatial twist through the last integration. This is why no
+uniformity in a family of increasingly thin smoothings is needed.
+
+\subsection{A time circle and a spatial twist}
+
+Write $x=(t,x')$. Take the radial reference function $G$ of
+Appendix~\ref{refinput}, $u=G*G$, and put
+\[
+ P_{a,b}(x)=\int_a^b r^{2\Delta}u(rx)\,\frac{\dd r}{r},\quad
+ P_{0,\infty}=C_\infty,\quad C=P_{0,1},\quad\Gamma=P_{1/L,1}.
+\]
+Fix a nonnegative radial $b_\parallel\in C_c^\infty(\R^2)$ of integral one
+supported in the disk of radius $1/16$. Let $\rho=\delta_0\otimes
+b_\parallel(x')\dd x'$, let $\rho^{[k]}$ be its image under $x\mapsto L^{-k}x$,
+and put $w^{[k]}=\rho^{[k]}*\rho^{[k]}$.
+Choose $q=129$, $J=N+m\ge1$, $T=qL^J$. On moving by $T$ along the first
+spatial axis change the sign of the field. The other two directions are
+periodic. The centered Gaussian covariance on a fundamental cube is
+\begin{equation}\label{twist}
+ T^{-3}\sum_{p} e^{ip\cdot(x-y)}|p|^{-2s}|\wh b_\parallel(p')|^2,\qquad
+ p=\frac{2\pi}T(n_0,n_1+\tfrac12,n_2),\quad n\in\Z^3 .
+\end{equation}
+This sum is absolutely convergent. At fixed $T$ spatial increments have
+variance at most $C_T|h|^2$. For time increments split the nonzero time
+frequencies at $|h|^{-1}$ and use
+$\min(4,p_0^2h^2)|p_0|^{-2s}$. The bound is $C_T|h|^{2s-1}$.
+Gaussian higher moments give a continuous version.
+Let $\E_T$ denote expectation tilted by the normalized density
+\[
+ \exp\left\{-\int_{\text{cube}}\!
+ \big(g\wk{\vp^4}_{C_0}+\mu\wk{\vp^2}_{C_0}\big)\dd x\right\},
+ \qquad C_0=C_\infty*w^{[0]} .
+\]
+Subscripts which are kernels use their value at zero for a single point.
+In particular this Wick constant is independent of $T$.
+
+For $0<s<1$ write $\lambda^{-s}=b_s\int_0^\infty r^{-s}
+(\lambda+r)^{-1}\dd r$, $b_s=\sin(\pi s)/\pi$. At each spatial frequency,
+the time resolvent between $-t$ and $v$, $0<t,v<T/2$, is
+\[
+ \frac{e^{-\omega t}e^{-\omega v}
+       +e^{-\omega(T/2-t)}e^{-\omega(T/2-v)}}
+      {2\omega(1-e^{-\omega T})},\qquad \omega=(|p'|^2+r)^{1/2}.
+\]
+This follows by periodizing the line Green function. Both outer products
+are positive semidefinite. Integration and summation with the nonnegative
+spatial weights give positivity of the reflected covariance. For Gaussian
+characters the reflection matrix is the entrywise exponential of this
+covariance matrix conjugated by a positive diagonal matrix. Use the Schur
+product theorem and the exponential series. Characters span a dense
+subspace in each finite-dimensional $L^2$ by uniqueness of Fourier
+transforms of finite measures. Taking conditional expectations gives the
+same density on the half-cylinder. The two halves of the interaction
+weight are bounded for real $g>0$, and are reflections of one another.
+Multiplying the positive-side function by its half-weight proves positivity
+of the tilted law, first for bounded functions and then by truncation.
+
+\subsection{The rough first integration}\label{first}
+Use
+\[
+ \Gamma_0=P_{1/L,\infty}*w^{[0]},\qquad
+ C_k=C*w^{[k]},\quad \Gamma_k=\Gamma*w^{[k]}\quad(k\ge1).
+\]
+For all $k\ge0$,
+$C_k=\Gamma_k+L^{-2\Delta}C_{k+1}(\cdot/L)$.
+Each $\Gamma_k$ has nonnegative spectrum, is even in each coordinate
+and has radius at most $L/2+1/8$. At step $k$ use the signed periodization
+with side $qL^{J-k}$, giving image $n$ the sign $(-1)^{n_1}$.
+At step $J$ use the Fourier coefficients of $C_J$ on the shifted frequency
+grid. The split at each allowed frequency proves the exact decomposition
+of \eqref{twist}. No summation of a nonintegrable tail in position space
+is required.
+
+For $k\ge1$ the smooth hypotheses of Appendix~\ref{localinput} hold.
+A shell of length $\ell\ge1$, with integration measure $\dd\ell/\ell$,
+has derivative of order $j$ bounded by $K_j\ell^{-2\Delta-j}$ and radius
+$\ell/2+1/8$. The integral of the absolute derivative over space and
+length is bounded by $K_j\int_1^L\ell^{3-2\Delta-j}\dd\ell/\ell$,
+bounded uniformly for $j\ge2$, and $O(L^{\dt})$ for $j=0$.
+Taylor's formula uses the zero first moments and $O(L^{-2k})$ second
+moments of $w^{[k]}$. It gives $O_j(L^{-2k})$ differences from $C,\Gamma$
+in every fixed derivative norm.
+
+At $k=0$ the convolution defining $C_0(0)$ is bounded uniformly because
+$2\Delta<2$. Boundedness near zero and the power law away from zero give
+$|\Gamma_0(x)|\le K(1+|x|)^{-2\Delta}$. For a fluctuation $\zeta$ with
+this covariance and any unit block $B$,
+\begin{equation}\label{max}
+ M_B=1+\sup_B|\zeta|,\qquad \|M_B\|_{L^a}\le C_a\quad(1\le a<\infty).
+\end{equation}
+To see uniformity use $0\le\wh\Gamma_0\le\wh C_0$ in infinite volume.
+The time variance is bounded by a constant times
+$\int_\R\min(4,p^2h^2)|p|^{-2s}\dd p$, and
+$\int |p'|^2\wh C_0(p)\dd p$ is finite uniformly. The largest
+parent-child increment at dyadic level $j$ has $L^a$ norm at most
+$C_a2^{3j/a-j/4}$. Sum first for $a>12$ and then use monotonicity.
+The single-block law is unchanged on the twisted box.
+
+We briefly recall the notation of Appendix~\ref{localinput}. The local
+potential is $V$, the activity is $K=e^{-V}Q+R$, and $\ww$ is the triple
+of kernels in $Q$. The two norms use field derivatives through order
+$n=9$ or $10$. At arbitrary background the radius is $h=c\bg^{-1/4}$
+and the norm allows an exponential regulator $G_\kappa$. At zero
+background the radius is $\HS=L^{\dt/2}$. The weight $A(X)=L^{5|X|}$
+is summed over polymers containing a specified block. We use $K_0$
+for constants independent of $L,\eps$ and $C_L$ for constants after
+$L$ is fixed.
+
+\begin{lemma}\label{rough}
+Start with $R=\ww=0$ and $g,\mu$ in the complex unit box
+\eqref{box} of Appendix~\ref{localinput}. The map \eqref{flow} for
+$\Gamma_0$ has $\alpha_2=\alpha_4=0$, $\|\vv\|\le K_v$, and
+\[
+ \|R'\|_{h,A}\le C_L\bg^{3/4},\qquad
+ |R'|_{*,A}\le C_L\bg^{3-3\delta/2},\qquad \delta=1/64 .
+\]
+Both orders $n$ are allowed. The output derivatives are holomorphic
+along complex parameter lines in the interior.
+\end{lemma}
+
+\begin{proof}
+The only arguments of rough regularity occur inside the first Gaussian
+expectation. There is no old activity. We replace its usual Sobolev
+estimate for block factors by an estimate using \eqref{max}. After
+integration we can use the smooth extraction bound.
+
+The kernels $v_j=(L^{2\Delta}C_0(L\cdot))^j-C_1^j$ vanish outside the unit
+ball and have absolute value at most $K\min(L,|x|^{-1})^{2j\Delta}$.
+This gives the asserted kernel norm and the power integrals of
+Appendix~\ref{stepinput}. On $B$, write $p_g+p_\mu=V(\zeta+v)-\wt V(v)$
+for the separate quartic and quadratic differences, with $\wt V$ Wick
+ordered at $C_0-\Gamma_0$. Wick addition makes their degrees in $v$
+at most three and one. Write $|\,\cdot\,|_h$ for the sum of derivative
+norms at $v$ before division by the regulator. Since each direction has
+supremum at most one,
+\begin{align*}
+ |p_g|_h&\le K\bg M_B^4(1+h^3+\textstyle\int_B|v|^3),\\
+ |p_\mu|_h&\le K\bg^{2-\delta}M_B^2(1+h+\textstyle\int_B|v|).
+\end{align*}
+For example each mixed product $|v|^j h^{3-j}$ is bounded by
+$|v|^3+h^3$. With an allowance $a\tau\bg\int_B v^4$ in the negative
+exponent, $a>0$, $0<\tau\le1$, these bounds become
+$C_a M_B^4\bg^{1/4}\tau^{-3/4}$ and
+$C_a M_B^2\bg^{7/4-\delta}\tau^{-1/4}$. This follows by maximizing
+$u^j e^{-a\tau\bg u^4}$ with $u=\|v\|_4$.
+
+Put $p(t)=tp_g+t^2p_\mu$ and expand as in \eqref{pfactor}.
+In the integral remainder the exponential splits into a fraction
+$(t,t^2)$ of $V(\zeta+v)$ and $(1-t,1-t^2)$ of $\wt V(v)$, listing
+the two coefficients separately. The pointwise proof of the potential
+bound in Appendix~\ref{reginput} needs only values, including for the
+shifted weight. Drop its decay and keep
+$\exp(-\tau\bg\int v^4/4)$, $\tau=1-t$, from the other one.
+Allocate one third of that decay to each of the at most three factors
+in $-p'(t)^3+6p'(t)p_\mu$. The largest endpoint singularity with
+the Taylor weight is $\tau^{2-9/4}$. The quadratic Taylor term uses two
+equal shares with $\tau=1$. At $v=0$ keep the original powers of each
+coupling since $\HS$ is fixed at fixed $L$. Thus for $z=|\lambda|$ the two
+bounds for the interpolating block difference are $C_L M_B^{12}$ times
+\begin{align*}
+ B_h(z)&=z\bg^{1/4}+z^2(\bg^{7/4-\delta}+\bg^{1/2})+z^3\bg^{3/4},\\
+ B_*(z)&=z\bg+z^2(\bg^{2-\delta}+\bg^2)+z^3\bg^{3-\delta}.
+\end{align*}
+
+Color the distinct occupied fine blocks, joining two at distance at most
+$L$ in the periodic metric. At most $D_L=(2L+5)^3+1$ colors suffice by
+the degree bound. Inside one color the Gaussian restrictions are
+independent. H\"older across colors, with empty colors allowed, gives
+\[
+ \E\prod_{B\in U}M_B^{12}
+ \le\prod_{\text{colors }a}
+   \left(\prod_{B\in U_a}\E M_B^{12D_L}\right)^{1/D_L}
+ \le C_{12D_L}^{12|U|}.
+\]
+This is exactly the product bound needed before the connected sum
+in Appendix~\ref{sumsinput}. Charge the fixed cost per block to $C_L B_h$
+or $C_L B_*$. Uncovered blocks retain their tilde weights. One may
+differentiate each finite product under the expectation by the same
+bounds on bounded backgrounds.
+
+The extraction is $\lambda^2 F_Q$ alone. The contractions of the two
+vertices are polynomial identities in field values with integrable
+coefficients. They give $8,36,48,12$ and hence \eqref{fq}. The extracted
+activity starts in degree two with $e^{-\wt V_L}Q(\vv,g_L)$, now at
+the smooth covariance $C_1$. Fix the large extraction radius $R_L$ in
+Appendix~\ref{sumsinput} first. Use the circles
+\[
+ z_h=c_L\bg^{-1/4},\qquad z_*=c_L\bg^{-1+\delta/2}.
+\]
+On the first, $B_h$ is bounded by a constant times $c_L+c_L^2+c_L^3$.
+On the second the terms of $B_*$ have residual powers
+$\delta/2,0,\delta,\delta/2$. The stability costs are bounded by
+$C_L R_L z_h^2\bg$ and $C_L R_L z_*^2\bg^2$, respectively.
+Choose $c_L$ small and then $\eps$ small so both radii exceed two.
+The extracted norms are bounded on their respective circles. Cauchy's
+formula on each field derivative, followed by the weighted sum, bounds
+degrees at least three at $\lambda=1$ by $C_L z^{-3}$. Changing the
+quadratic term to $e^{-V'}Q(\vv,g')$ costs $C_L\bg^{3/2},C_L\bg^3$
+by the last estimate of Appendix~\ref{stepinput}. The polynomial moment
+majorant also permits parameter contour integration, proving the
+holomorphy assertion.
+\end{proof}
+
+
+\subsection{Mass tuning and the last integral}\label{closing}
+
+Take $|g-\bg|\le\eps^{3/2}/32$. We first tune on the infinite block
+lattice in ten derivatives. In the scaled coordinates \eqref{box}
+the first remainder is at most $C_L\eps^\eta$, $\eta=1/64$,
+by Lemma~\ref{rough}. The change of the explicit quartic recursion
+from the reference one is
+$-L^{2\eps}(a_{2,k}-a_2)g_k^2$. The kernel bounds and smooth comparison
+give $|a_{2,k}-a_2|\le C_L L^{-2k}$ also at $k=0$ with the factor one.
+The absolute sum of these errors in box units is at most
+$C_L\eps^{1/2}$. The other quartic errors are at most
+$C_L\eps^{d_R-3/2}$ per step, where $d_R=11/4-\eta$.
+The linear multiplier $2-L^{\eps}\le1-\eps$ makes their accumulated
+size $O_L(\eps^{d_R-5/2})$. Thus the quartic deviation stays below
+$1/16$ while the scaled mass is in $[-1/4,1/4]$. The remainder
+stays below $1/16$ by \eqref{rest}, and the kernel below $1/4$ by
+$c_w=8K_v$ and kernel contraction.
+
+The mass obeys $\mu'=L^{\dt}\mu+O_L(\eps^2)$. On the quarter box,
+Cauchy's formula on the complex unit box bounds the Lipschitz constant
+of the scaled error by $C_L\eps^\delta$. The nonmass difference grows
+by at most $1+C_L\eps$ times the full difference, by the quartic
+formula, kernel contraction and the small remainder bound on the unit
+box. This includes the first step on its bare two-parameter domain,
+where the mass slope is exactly $L^{\dt}$. Hence if a mass difference
+dominates all other differences, it keeps its sign and expands by at
+least three in box units. Start with the full mass interval. Whenever
+the current mass covers the interval with endpoints mapped to endpoints,
+the next one at those endpoints straddles the interval. Take the first
+hit of the upper end and the last preceding hit of the lower end.
+Continuity gives a closed nested interval at each step. Their intersection
+is a singleton by expansion. Backward summation gives
+$|\mu_k|\le C_L\eps^2$ there.
+
+For $k\ge1$ couple the fluctuations by $\zeta$ and $\rho^{[k]}*\zeta$.
+The difference in $p_B$ is bounded by $C L^{-2k}$ times the maximum
+of $\|\zeta\|_{C^4}$ on blocks touching $B$. The moment cancellation is
+in the two spatial variables. Together with the derivative estimates for
+the two Wick kernels, this verifies the comparison conditions of
+Appendix~\ref{compareinput}. The interpolated argument uses convexity of
+the squared regulator exponent at its two endpoints. No derivative of
+a density for $\rho$ is involved. Thus the step error in nine derivatives
+is at most $C_{L,\eps}L^{-2k}$. For the limsups $d_s,d_u$ of the
+nonmass and mass distances to a tuned reference orbit, set
+$d=\max(d_s,d_u)$. By Appendix~\ref{stepinput},
+\[
+ d_s\le(1-\eps)d,\qquad (L^{\dt}-1)d_u\le\eps^{1/4}d .
+\]
+Both distances tend to zero.
+
+\paragraph{Locality on the quotient.}
+At a seam use a lift of the field and all its directions, changing their
+signs together on translation by the twisted period. Simultaneous sign
+reversal preserves the unmarked activities. We spell out a sufficient
+range of exact agreement. At a scale of side $T'$ take any set contained
+in a lifted coordinate cube of side at most $T'/4$ (measured in whole
+blocks). In a backward step every fine input in the unextracted sum
+is inside its dilated cover. Local coefficients on the output blocks
+need at most eight extra blocks on each side before dilation, since
+each extracting set has at most eight blocks. The same bound covers
+the sums in the scalar factor. After any number of backward steps the
+added width on either side, in the starting units, is at most
+$8\sum_{j\ge0}L^{-j}$. The resulting width plus two range margins
+of one starting unit is less than $T'/2$ for $T'\ge129$ and our $L$.
+Each covariance used between points of the lift has only its direct
+image. Applying the finite formulas backwards proves exact agreement
+with infinite space on this range. In particular every small-set
+coefficient agrees. The argument also works for any fixed bounded
+region once the side in its units is sufficiently large.
+
+For sets winding around the box use the sums on the quotient. Coarse
+blocks that do not touch have independent fine fluctuations. The
+regulator is independent of lift. Unfolding absolute values of the
+covariance derivatives gives the infinite-space Schur bounds and
+the diagonal has a single image. In the covering estimate of
+Appendix~\ref{sumsinput} the $L/3$ neighborhoods of independent
+coarse blocks still embed and are disjoint. A connecting path must
+leave each of them. Thus the same rooted and large-set bounds apply.
+Induction now uses the infinite-space $g_k,\mu_k,\ww_k$ with the
+finite-volume $R_k$. Its small-set projections agree by the lift
+argument, and the full remainder satisfies \eqref{rest} by the same
+linear bound and contours. These observations also give the marked
+bounds on the quotient, with a lift at the marked region.
+
+\paragraph{The remaining field.}
+At side $q$ let $\psi$ have the remaining Gaussian law. Its multiplier is
+$|\wh{\rho^{[J]}}(p)|^2\wh C(p)$, with
+\[
+ \wh C(p)=\int_1^\infty \ell^{\dt}|\wh G(\ell p)|^2\,\frac{\dd\ell}{\ell}.
+\]
+The smallest $|p|$ is $\pi/q$. Every fixed Sobolev trace is bounded
+uniformly in $J,\eps$. Diagonalizing the Gaussian covariance gives,
+for sufficiently small $\kappa$,
+\begin{equation}\label{lasttrace}
+ \sup_{J,\eps}\E\exp(10\kappa\|\psi\|_{W^{6,2}}^2)<\infty .
+\end{equation}
+Write $\cZ_J$ for the remaining density with the accumulated scalar
+factors removed. In its expansion on $q^3$ blocks the empty family
+has expectation $1+O_q(\eps)$ by $V\ge-C_q\eps$ and
+$\E |V|\le C_q\eps$. Every nonempty family contains an activity with
+$\|K\|_{h,A}\le C_L\eps^{1/2}$. On blocks with disjoint interiors
+the regulators multiply to at most $G_\kappa$ on the full box. The
+number of families is fixed. Consequently, for a source measure $j$
+of total variation $\|j\|_1\le M$ and a mark $w$,
+\begin{align}
+ \E\cZ_J&\ge\tfrac12,\qquad
+ \frac{|\E e^{\psi(j)}\cF_J[w]|}{\E\cZ_J}\le C_{q,L,M}N_h(w),
+ \nonumber\\
+ \frac{|\E(e^{\psi(j)}-1)\cZ_J|}{\E\cZ_J}
+ &\le C_{q,L,M}\|j\|_1 .\label{last}
+\end{align}
+The last two estimates use Sobolev embedding and
+$|e^a-1|\le |a|e^{|a|}$. Only the first inequality requires a new
+smallness condition, independent of $M$.
+
+Fix $q$, the smoothing and the reference shape first. Take covariance
+and trace bounds over $0\le\eps\le1/5$, then choose $K_v,c_w,A_*$ for
+both derivative orders. Choose $\kappa$ subject also to \eqref{lasttrace},
+then $\kappa'$ and $c$ as in Appendix~\ref{reginput}. Only now choose
+$L$ large and odd, including the projection gains below and the reference
+thresholds in Appendix~\ref{compareinput}. This fixes the coloring and
+contour costs. Finally decrease the upper bound on $\eps$. This order
+allows additional fixed kernels and trace bounds to be included at the
+first stage in Section~\ref{latsec}.
+
+\subsection{Identification by local sources}\label{ident}
+
+For real $f\in C_c^\infty$ observe $\vp_\Lambda(x)=\Lambda^\Delta
+\vp(\Lambda x)$ with $\Lambda=L^N$. Apply the Gaussian translation
+identity of Appendix~\ref{markinput} to the first $N$ intervals together.
+Their covariance in observation units is the signed periodization of
+$P_{1,\infty}*w^{[N]}$. Its radius is at most $1/2+1/8$, so for large
+$m$ one lift suffices on the test. Its $L^1$ norm is bounded since the
+integral of the small lengths is $O(\int_0^1\ell^{\dt}\dd\ell/\ell)$.
+The shift
+\[
+ H_N=P_{1,\infty}*w^{[N]}*f\ \longrightarrow\ P_{1,\infty}*f
+ \quad\text{in }C_c^\infty
+\]
+has common compact support. Translation uses only a finite-variance
+Gaussian linear functional. It holds for the continuous rough field
+by the joint Gaussian identity on cylinder functions and bounded
+approximation of the density.
+
+Collect the shifted polymers meeting a fixed connected block region
+containing the shift and the test. This gives a single mark with
+bounded norm using $G_{2\kappa}$, since
+$G_\kappa(X,\vp+H_N)\le C_f G_{2\kappa}(X,\vp)$.
+After $i$ more steps remove the Gaussian and scalar vacuum factors.
+The expression, apart from the remaining exponential of the source
+$j_i(x)=L^{(3-\Delta)i}f(L^ix)$, is
+$c_i\cZ_{N+i}+\cF_{N+i}[w_i]$.
+Write $b_i=N_h(w_i)$ and $t_i=L^{-i\Delta}\|f\|_1$. Once the region
+has become small, Appendix~\ref{markinput} gives
+\begin{align}
+ |c_{i+1}-c_i|&\le C_{L,f}(b_i+t_i|c_i|),\nonumber\\
+ b_{i+1}&\le L^{-\Delta+\et}b_i+C_{L,f}t_i(b_i+|c_i|).\label{iter}
+\end{align}
+The finitely many initial steps use bounded mark propagation. With
+$M>2C_{L,f}/(1-L^{-\Delta+\et})$, the quantity $|c_i|+Mb_i$
+grows by a factor at most $1+C_{L,f,M}t_i$. This product is bounded.
+Substitution and summation give, uniformly up to $m$,
+\begin{equation}\label{tail}
+ b_i+|c_m-c_i|\le C_{L,f}(1+i)L^{-(\Delta-\et)i}.
+\end{equation}
+The source variance from the integrated intervals and \eqref{last} yield
+\begin{equation}\label{terminal}
+ \E_T e^{\vp_\Lambda(f)}
+ =\exp\{\tfrac12(f,P_{L^{-m},\infty}*w^{[N]}*f)\}
+       \big[c_m+O_{q,L,f}(b_m+t_m)\big].
+\end{equation}
+Here the integrated covariance has range at most $L^m/2+1/8$
+in observation units, so there is no image term for sufficiently large
+$m$. The omitted low frequencies have covariance $O(L^{-2m\Delta})$
+on bounded sets. The exponential tends to $\exp((f,C_\infty f)/2)$.
+
+It remains to identify each fixed $c_i$. Cut off the diameters in
+the first $i$ marked steps at $R_0$ in their own units. The error is
+$C_i2^{-R_0/2}$ by Appendix~\ref{markinput}, using $A_{-1}$ on the
+first shifted sum and restoring $A$ after one step. The remaining
+finitely many terms have consistent lifts when $qL^{m-i}\to\infty$.
+For each changed step use the ten-derivative input on the varying orbit,
+and propagate the difference in nine derivatives for the remaining
+finitely many steps. The coupled noise estimate above and convergence
+of the shift make the errors tend to zero. The bulk data tend to the
+reference fixed point. Equivalently, after truncation one may take
+the limit under each Gaussian integral with the increased regulator.
+Removing $R_0$ gives the very same fixed-step coefficients as
+Appendix~\ref{refinput}. First choose $i$ by \eqref{tail}, then take
+$N,m\to\infty$ in \eqref{terminal}. The limit is the reference Laplace
+functional, identified there with that of $\nu_\eps$.
+
+For any finite list of compact tests, all real linear combinations and
+their doubles have convergent Laplace transforms. This gives tightness
+of the finite vectors and uniform integrability of their exponentials.
+Uniqueness of the Laplace transform gives convergence of the joint
+characters. Positive-time tests lie in the positive half-cylinder for
+large $m$. Pass to the limit in the finite reflection matrices and use
+the character density argument from Section~\ref{possec}. Euclidean
+invariance moves the plane to any hyperplane. This proves
+Theorem~\ref{positive}.
+
+
+\section{Radial quantization and reconstruction}\label{radial}
+
+We use the continuum inputs of Appendix~\ref{refinput}. The main
+estimate concerns two widely separated length scales. We obtain it
+on a dense space where the small observation is a product of separated
+fields. This avoids assuming any expansion in local composite fields.
+
+\subsection{The growth condition}
+
+Set $S_0=1$. The nearest-neighbor estimate \eqref{nearest} gives tempered
+distributions. On products of unit cubes, choose a nearest neighbor of
+each point. Outside a null set, distances decrease along directed paths
+until a mutual pair is reached. Integrate leaves first, with exponent
+$\Delta$, then the pair with exponent $2\Delta<3$. There are finitely
+many graphs at each order. The resulting bounds are uniform in the
+cubes, and Schwartz decay sums them.
+
+No control on the constants in \eqref{nearest} as the order grows is
+needed. On the real Schwartz space $\cS$ let
+$M(f)=\E e^{|\vp(f)|}$. It is finite by the two signs of the Laplace
+bound and lower semicontinuous by Fatou's lemma. Baire's theorem
+gives an integer $j$ for which $\{M\le j\}$ has interior. This set
+is symmetric and convex, so it contains $\{|f|_r\le a\}$ for some
+$a>0$ and one fixed increasing Schwartz norm, for instance
+\[
+ |f|_r=\max_{|\alpha|\le r}\sup_x(1+|x|^2)^{r/2}|\partial^\alpha f(x)|.
+\]
+Scaling $x^n\le n!e^x$ for $x\ge0$, then applying H\"older and
+complexifying, gives
+\[
+ |S_n(f_1\otimes\cdots\otimes f_n)|
+ \le j\, n!(2/a)^n\prod_i |f_i|_r
+ \le C(n!)^2\prod_i |f_i|_r .
+\]
+This is $E0''$ of \cite[IV.1, (4.2)]{OS}. Euclidean covariance and
+permutation symmetry give $E1,E3$. Theorem~\ref{positive} gives $E2$
+on polynomials. For general kernels, the map from an $n$-variable
+Schwartz test to a random polynomial is continuous into $L^2$ by
+$S_{2n}$. Use finite tensor sums on compact subsets of the open side
+and then Schwartz approximation. For ordered tests vanishing to all
+orders on the boundary the latter approximation follows by cutting off
+a shrinking boundary layer and the tail at infinity.
+
+\subsection{The same Hilbert space in two coordinate systems}\label{space}
+
+For a M\"obius transformation $a$ set $\lambda_a=|\det Da|^{1/3}$.
+On tests avoiding its pole put
+\[
+ U(a)\vp(f)=\int f(x)\lambda_a(x)^\Delta\vp(ax)\dd x
+\]
+and extend by multiplication. Formula \eqref{mob} holds under integrals
+because the moments have locally integrable densities. Thus $U(a)$
+preserves all polynomial inner products on the probability space.
+Polynomials are dense in $L^2$ of every finite vector of tests. An
+orthogonal function times its law has an entire Laplace transform by
+Cauchy--Schwarz and the exponential moments, and all its derivatives
+at zero vanish. Cylinder approximation gives density on the full
+space. Removing neighborhoods of finitely many points preserves
+density by dominated convergence against $S_{2n}$. The inverse $U(a^{-1})$
+therefore gives a unitary extension. The chain rule on tests avoiding
+all the poles proves the group law. Smooth convergence of pushed
+tests near the identity proves strong continuity by density.
+
+Let $B$ be the open unit ball and $I(x)=x/|x|^2$. A similarity and
+an inversion take the positive half-space to $B$ and conjugate plane
+reflection to $I$. The associated $U$ identifies the two positive
+forms, by the preceding density argument on both sides. Thus the
+quotient of ball polynomials for
+\[
+ (v,w)_B=\langle U(I)v,w\rangle_{L^2}
+\]
+completes to the Osterwalder--Schrader space $\cH$. Write $\quo$ for
+the quotient map. It has norm at most one and $\Omega=\quo 1$.
+To see that the strictly time-ordered space of reconstruction gives
+this very completion, first work on compact subsets of positive time.
+Delete thin slabs about equal times in a product test and sort the
+remaining variables by time. The deleted part tends to zero in $L^2$
+by local integrability of $S_{2n}$ applied to two copies of the test.
+On each ordered region approximate by tensors supported in disjoint
+time intervals using a finite partition and smooth tensor approximation.
+Constants supply the empty product.
+
+If $aB\subset B$, then $a^\sharp=Ia^{-1}I$ also maps $B$ into itself,
+as follows by taking complements. The two operators are adjoint for
+the form. With $p(v)=\|\quo v\|$, Cauchy--Schwarz gives
+$p(U(a)v)^2\le p(v)p(U(a^\sharp a)v)$. Iterating with $a^\sharp a$
+and using $p(U(b)v)\le\|v\|_2$ gives
+$p(U(a)v)\le p(v)$, including the null case. For $\scal_r x=rx$,
+$\scal_r^\sharp=\scal_r$. The operators for $r=e^{-t}$ descend to
+a strongly continuous self-adjoint contraction semigroup $e^{-tD}$
+with $D\ge0$ and fixed $\Omega$. Its range is dense since its spectral
+multiplier never vanishes. Thus polynomials in any smaller concentric
+ball already give a dense set. Rotations, central reflection and the
+field sign act unitarily and commute with $D$. The sign symmetry follows
+also by taking the limit of the even densities.
+
+\subsection{From a central insertion to a spectral bound}\label{center}
+
+Let $A_0=\prod_{\alpha=1}^n\vp(f_\alpha)$ with supports at positive
+pairwise distances in $0<|x|<1/8$. Include constants and finite linear
+combinations. Their images are dense by the small-ball result and the
+same deletion argument, now excluding coincidence sets and the origin.
+We will bound a connected correlation with an exterior exponential.
+This use of a real exponential lets us work with activities having
+only finitely many field derivatives.
+
+\paragraph{Uniform initial bound.}
+Use the smooth reference orbit of Appendix~\ref{pointinput}, with bare
+$K=0$, centered blocking, and the normalization of the finite reference
+integrals there. After $N$ steps a product observed at $L^N$ is represented
+by a scalar times $\cZ_N$ and a mark at the central block $\Qb_0$.
+Both the scalar and the $N_h$ norm are bounded by $C_{A_0,L,\eps}$
+independently of $N$. Here is how the labels in P, (7.1), enter this
+assertion. Choose $x_\alpha$ in the supports and set $y_\alpha=L^N x_\alpha$.
+For $n\ge2$ all the individual separation times $k_\alpha$ and the
+diameter times $r_E$ for subsets $|E|\ge2$ are $N+O_{A_0}(1)$.
+Consequently each marked component with label set $E$ at $N$ costs
+at most $C_{A_0,L,\eps}L^{-N\Delta |E|}$ by \eqref{labels}.
+For singletons this uses the exact exponent of P, Lemma 7.1,
+including when $n=1$. The scalar factors removed for $E$ have the
+same bound by the summability statement following \eqref{labels}.
+Products of coefficients use disjoint labels. At step $N$ all current
+blocks are $\Qb_0$, so at most one nonempty marked component can occur.
+Multiplication by $L^{Nn\Delta}$ and integration against the tests prove
+the bound. A loss of one weight in a unit removal can be restored in
+one additional step, costing a fixed factor. Equivalently take that
+step as the first one in the following estimate for $k\ge1$.
+
+\paragraph{Propagation.}
+Continue for $k$ steps without a source. At each step subtract the
+constant projection in Appendix~\ref{markinput}. The remaining norm
+is bounded by $C_{A_0}L^{-k(\Delta-\et)}$. There is a better estimate
+for $\proj_{\rm a}A_0$, where the notation on polynomials denotes the
+same finite averages as on the quotient. All the formulas commute
+with the group actions because the reference kernels are radial,
+the blocking is centered, and the potential is even. Apply the
+projection to the output representative, averaging the transforms of
+the entire mark. Its scalar vanishes.
+
+For a small $X$ containing $\Qb_0$ we have $[X]=\Qb_0$. In the second
+row of \eqref{gains} all projected terms therefore have the same
+exponential and the same support. The sum of the polynomials is
+equivariant since the probes either are constant or transform as a
+vector. The factor $1-\Pi$ kills $1,\vp(0)^2,\vp(0)^4$ and $\Pi_x$
+kills every $\vp(0)\partial_j\vp(0)$. The cancellation holds anew at
+each step. The norm multiplier for what remains is at most
+\[
+ K_0 L^{-2\Delta-2}+C_L\eps^{1/4}
+ \le L^{-(2\Delta+2-2\et)} .
+\]
+Here we first increase $L$ to absorb $K_0$ and then decrease $\eps$.
+Write $\gamma$ for the respective exponents in \eqref{gaps}. In either
+case we have an exact scalar and a remaining mark of norm at most
+$C_{A_0}L^{-k\gamma}$.
+
+\paragraph{Testing from outside.}
+Take real $f$ compactly supported in $|x|>2$. Use observation scale
+$L^{N+k}$. At an inner point the rescaled factor is exactly
+\[
+ L^{-k\Delta}\vp_{L^{N+k}}(L^{-k}x)
+       =L^{N\Delta}\vp(L^Nx).
+\]
+The translation for the exterior source through the first $N+k$ steps
+has covariance of radius at most $1/2$ in the new observation units.
+It vanishes on the bare inner insertions. Translating the Gaussian
+variables thus gives the evolution just computed, followed by translation
+of the \emph{whole} output by $H_{N+k}$. In the connected expectation
+the scalar cancels identically. The difference of the two normalized
+expectations of the mark is the response in \eqref{response}, at $x=0$.
+For that bound split into field parities and subsequently use ordinary
+constant removal, with $b_i\le C_{A_0}L^{-k\gamma}L^{-i(\Delta-\et)}$.
+The response sum converges uniformly in the remaining depth $m$.
+The exterior exponential has bounded expectation by
+Appendix~\ref{refinput}. Passing first to infinite reference volume
+and then taking $N,m\to\infty$ for fixed $k$ gives
+\begin{equation}\label{ext}
+ |\Cov_{\nu_\eps}(U(\scal_{L^{-k}})A_0,e^{\vp(f)})|
+       \le C_{A_0,f} L^{-k\gamma}.
+\end{equation}
+We use bilinear covariance, placing conjugation in the tests.
+Uniform integrability follows by taking bounded multiples of all
+the real sources. The constants are uniform on compact sets in a
+fixed finite-dimensional family of exterior tests, by the shift bounds
+and \eqref{response}.
+
+\paragraph{Returning to polynomials.}
+For a fixed real exterior test $g$ consider the left side before taking
+absolute values with $f=tg$. To estimate its $p$th derivative at zero
+use interpolation at $0,h,\ldots,(p+r-1)h$, $r\ge1$. Differentiating
+the interpolation polynomial gives weights $h^{-p}$ times fixed
+numbers, exact on degrees up to $p+r-1$. Taylor's formula bounds the
+error by $C_{p,r}h^r$ since the derivative of order $p+r$ is uniformly
+bounded on bounded real intervals. This follows by Cauchy--Schwarz
+from $\|U(\scal_{L^{-k}})A_0\|_2=\|A_0\|_2$ and all exponential
+moments of $\vp(g)$. The interpolated value costs
+$C_{p,r}h^{-p}L^{-k\gamma}$. Taking $h=L^{-k\gamma/(p+r)}$ gives
+exponent $\gamma r/(p+r)$. Let $r$ be arbitrarily large and polarize.
+Thus \eqref{ext} holds for exterior polynomials at every exponent
+$\gamma'<\gamma$.
+
+Take as exterior test the polynomial $U(I)\overline{A_0}$, supported
+in $|x|>8$. In the second case use the projected polynomial throughout.
+By the radial inner product, for $v=\proj_\perp\quo A_0$ or
+$v=\proj_{\rm a}\quo A_0$ as appropriate,
+\[
+ 0\le \langle v,e^{-k(\log L)D}v\rangle
+      \le C_{A_0,\gamma'}L^{-k\gamma'} .
+\]
+If the spectral measure of $v$ gave mass $a>0$ to $[0,b]$ with
+$b<\gamma'$, the left side would be at least $aL^{-kb}$. The
+corresponding spectral projection is therefore zero on a dense
+subspace of the indicated range, and hence zero on the range. Taking
+$\gamma'\uparrow\gamma$ proves \eqref{gaps}. The degrees of the tests
+enter only the constants in this argument.
+
+\subsection{Clustering and the Wightman field}
+
+Let $A_0,B_0$ be polynomials in a ball of radius $r$ about zero.
+For $|y|>4r$ shrink the configuration of $A_0,\tau_yB_0$ by $2/|y|$.
+The second support lies outside the unit ball. The first can be
+shrunk initially by $1/(2r)$, then by $4r/|y|$. Invert the second
+support. The covariance is a radial inner product of centered vectors
+with the latter contraction acting on the first. By \eqref{gaps},
+unitarity on the probability space and $\|\quo\|\le1$,
+\[
+ |\Cov(A_0,\tau_yB_0)|\le (4r/|y|)^{\Delta-\et}
+ \|A_0-\E A_0\|_2\|B_0-\E B_0\|_2 .
+\]
+Approximation in $L^2$ and translation invariance give mixing for
+all square-integrable functions, in particular $E4$ for Schwartz
+kernels.
+
+Apply the scalar theorem $E'$ (or $E''$) $\to R'$ of
+Osterwalder and Schrader \cite[IV.1]{OS}. The hypotheses have been
+checked in this section and Theorem~\ref{positive}. In the
+four-dimensional notation of that theorem one replaces the three
+spatial variables by two. The ordered time differences and the
+one-dimensional semigroup are unchanged. Spatial Fourier transforms
+and polynomial integrability estimates work with the same or lower
+orders. The continuation of rotations uses a time-space plane for
+each spatial direction, and spatial rotations are transitive on the
+unit circle. Intersecting the resulting energy inequalities gives
+$p^0\ge|\mathbf p|$. This gives the scalar Wightman reconstruction
+with local commutativity, cyclic vacuum and uniqueness of the vacuum
+up to phase.
+
+At distinct Euclidean points one can rotate to strictly ordered times.
+The Wightman tube there gives a real analytic representative. Continuity
+off the diagonals identifies it pointwise with $S_n$. A generalized
+free scalar of mean zero would give the pairing formula on these open
+sets. Local integrability leaves no further diagonal terms. Moment
+determinacy would then make $\nu_\eps$ Gaussian, contrary to
+Appendix~\ref{refinput}.
+
+
+\subsection{The conformal representation}\label{group}
+
+The Euclidean action on the probability space does not descend as a
+unitary action of the full Euclidean group on the ball quotient. Its
+local action there has a different real form after continuation.
+We verify the hypotheses of Merigon, Neeb and \'Olafsson
+\cite[Definition 6.1 and Theorem 6.2]{MNO}.
+
+Take $G_{\rm E}=\mathrm{SO}_0(4,1)$, $\tau a=IaI$,
+$H_B=(G_{\rm E}^\tau)_0$ and let $\mathfrak h,\mathfrak q$ be the
+$+1,-1$ eigenspaces. The connected fixed subgroup preserves the ball.
+It has the strongly continuous unitary action induced by $U|_{H_B}$.
+On classes of polynomials supported compactly in $B\cap a^{-1}B$
+put $\pi(a)\quo v=\quo U(a)v$. Choose a symmetric identity neighborhood
+$V$ invariant under $\sharp$ so that its elements and pairwise products
+take the closed ball of radius $1/4$ into $B$. Let $\cD$ be the images
+of polynomials in that smaller open ball.
+\begin{enumerate}[label=(L\arabic*),start=0,leftmargin=3em]
+\item The form identity against tests in $B\cap(a^\sharp)^{-1}B$
+shows $\langle\quo U(a)v,\quo w\rangle=
+\langle\quo v,\quo U(a^\sharp)w\rangle$. Each domain contains the
+dense $\cD$. Hence a null representative maps to zero and
+$\pi(a^\sharp)\subset\pi(a)^*$. For $a\in V\cap H_B$ the action agrees
+with the stated unitary one.
+\item The support condition gives $\cD\subset D(\pi(a))$ throughout $V$.
+\item For $a,b,ab\in V$ the representative after $b$ of a vector in
+$\cD$ has support compactly in $B\cap a^{-1}B$. The chain rule gives
+$\pi(a)\pi(b)=\pi(ab)$ on $\cD$.
+\item Take a star-shaped neighborhood in $\mathfrak q$ exponentiating
+into $V$. On $\cD$ the orbits for $\exp(tY)$ tend to the identity as
+$t\to0$. The pushed tests are smooth in the test topology on a common
+compact subset, and their polynomial classes depend continuously on them.
+\item For any $Y\in\mathfrak q$ the self-adjoint generator $B_Y$ of
+the local symmetric semigroup acts on $\cD$ by differentiating this
+orbit at zero. The differentiated tests are supported on the original
+compact supports. The product rule therefore gives $B_Y\cD\subset\cD$.
+\end{enumerate}
+The cited theorem integrates $\mathfrak h+i\mathfrak q$ on the simply
+connected group, with generator $iB_Y$ in direction $iY$ and the given
+skew generators on $\mathfrak h$. In the linear light-cone model of
+the sphere, reflection in a sphere is conjugate to reversal of a
+spacelike coordinate. Multiplying the mixing directions for that
+coordinate by $i$ changes its signature. The new Lie algebra is
+$\mathfrak{so}(3,2)$. The constant class is fixed.
+
+We detail the identification with the field action. Conjugate to the
+positive half-space chart, where spatial translations and rotations
+belong to $\mathfrak h$, and time translation and time-space rotations
+to $\mathfrak q$. In the Wightman realization write
+$\Psi(z)=\Phi(z_1)\cdots\Phi(z_n)\Omega$ for the holomorphic vacuum
+product in the tube with successive imaginary parts increasing in the
+open future cone, starting at zero. We take the sign of imaginary time
+for which positive Euclidean translation is $e^{-tP^0}$.
+At ordered Euclidean points these vectors are the point limits of
+the corresponding quotient classes. This follows by taking their
+inner products, which are the reflected $2n$-point functions at
+distinct arguments. Mixed inner products between different lists are obtained
+in the same way. More explicitly, the vector-valued tube extension
+is obtained by Fourier--Laplace transformation in the successive
+differences, including the first point relative to zero. The spectral
+condition puts the conjugate momenta in closed forward cones. On a
+compact subcone the exponential damps each momentum, giving
+holomorphy and polynomial bounds in the inverse distance to the real
+boundary. These estimates also follow by taking the squared norm
+and using the scalar $2n$-point distribution.
+
+On ordered points in the chart of $\cD$, small real Euclidean
+transformations thus act by moving the points and multiplying by the
+product of the $\lambda^\Delta$ factors. For $\exp(tY)$ this identity
+holds with $e^{tB_Y}$ on the left. To pass from smeared vectors to
+points use closedness at both $t=\pm t_0$ with $t_0$ small enough
+to preserve strict ordering. The spectral theorem now gives a
+holomorphic vector on $|\Re t|<t_0$. Continuing to imaginary $t$
+gives the action of the unitary group for $iY$. For $H_B$ the same
+point identity holds with real parameter. On Wick rotating coordinates
+these are precisely the real Lorentzian conformal maps, with the branch
+of the scale factor chosen at the identity. In particular for the
+Poincar\'e generators this gives the Wightman translation and boost
+actions on the same tube vectors. In general, writing $W$ for the
+unitary representation and $a$ for the associated coordinate map,
+the local identity is
+\[
+ W(\widetilde a)\Psi(z)=
+  \left(\prod_{j=1}^n\lambda_a(z_j)^\Delta\right)
+     \Psi(az_1,\ldots,az_n).
+\]
+Here $\lambda_a^2$ is the conformal multiplier of the metric,
+continued from the identity, and $\widetilde a$ is the corresponding
+lift. At a real point $\lambda_a=|\det Da|^{1/3}$.
+
+The point identities extend locally to real test fields
+as follows. For each generator and small fixed real group parameter,
+both sides are holomorphic in the tube where the transformed points
+also lie in the tube. Ordered Euclidean points form a totally real
+open set. On any bounded coordinate patch, take $z_j=x_j+i j u e_0$,
+$0<u\le1$, with $e_0$ the future time unit. For sufficiently small
+group parameter the transformed imaginary increments are
+$u(e_0+O(|\text{parameter}|))$, uniformly on that patch for fixed $n$.
+This follows by differentiating the real analytic coordinate map,
+which is real on real points. These configurations belong to the
+component reached from the ordered Euclidean set. One can join at
+$u=1$ by a bounded path in the tube to a fixed ordered list in the
+chart of $\cD$, decreasing the parameter bound on that compact path.
+The identity theorem applies. The same reasoning works on small
+open cones of increments about these rays.
+
+Taking distributional boundary values gives the scalar law on vacuum
+products. Here the boundary value after a change of coordinates is the
+pullback of the boundary distribution. To see this locally, pair against
+a smooth compact test after changing real variables to the real part
+of the transformed points. The imaginary part is $u$ times a smooth
+vector in a compact subcone of allowed directions. Deform it to the
+constant ordered direction at height $u$ by straight segments. Extend
+the test off the real slice by its Taylor polynomial in imaginary
+directions through order $M$. Stokes' formula applied to the holomorphic
+volume form times this extension gives an error $O(u^{M+1-b})$ for a
+tube bound $O(u^{-b})$, available by temperedness and spectral support.
+Use the full complex Jacobian in the change of variables. The almost
+analytic extension of the pulled-back test times the inverse Jacobian
+agrees to order $M$ with the transformed extension, by the chain rule.
+Taking $M>b$ proves the assertion, first in matrix elements. Vacuum
+products give a dense domain, and applying the product formula with
+one additional field gives local covariance on this domain. The
+Poincar\'e action agrees globally by uniqueness on the dense tube
+vectors and generation by one-parameter subgroups. Products of the
+local transformations give the connected conformal action on its
+universal cover.
+
+\subsection{Translation flux}\label{stress}
+
+By a local conformal stress tensor we mean a symmetric traceless
+conserved spin-two field of dimension three with the conformal tensor
+law, in a positive local theory containing the scalar. We use its
+mixed Schwinger functions at separated points and the translation
+Ward identity. With outward normal and the convention for translations
+fixed by the following sign, the distributional identity in the
+insertion variable $z$ for distinct scalar positions is
+\begin{equation}\label{ward}
+ \sum_i\partial_{z_i}\langle T_{ij}(z)\prod_\alpha\vp(x_\alpha)\rangle
+ =-\sum_\alpha\delta_{x_\alpha}(z)\partial_{x_{\alpha j}}S_n(x).
+\end{equation}
+Only the flux version is needed. In particular, for $0<r<|x-y|$,
+\[
+ \int_{|z-x|=r}\sum_i n_i(z)
+ \langle T_{ij}(z)\vp(x)\vp(y)\rangle\,\dd S_z
+       =-\partial_{x_j}S_2(x,y).
+\]
+Thus terms supported at contact that give zero flux have no bearing
+on the argument.
+
+A single insertion at the center defines a vector without any general
+state-operator correspondence. Smear $T_{ij}$ near zero by smooth
+approximate identities of mass one. In a chart taking the ball to a
+half-space, zero and its spherical reflection go to two distinct finite
+points on opposite sides. Tensor factors are smooth on these charts.
+The reflected two-point function is continuous there by strict time
+ordering. The inner products of any two such approximations therefore
+have the same finite limit as their radii tend to zero. The resulting
+Cauchy vectors pair boundedly with scalar classes by mixed reflection
+positivity. Project to the scalar space $\cH$, or use Riesz
+representation on the separated dense tests, and call the vectors
+$v_{ij}$. The adjoint formula for dilations against these tests gives
+$e^{-tD}v_{ij}=e^{-3t}v_{ij}$. Rotations act on the two indices.
+
+Apply $\Pi_f\Pi_x$ to the vectors. On the mixed functions this averages
+over simultaneous sign reversal of the two scalar insertions and over
+central reflection about the tensor point. The two tensor indices
+contribute a positive sign for central reflection. The averaged flux
+still has the right side of \eqref{ward} for two fields, by the chain
+rule and invariance of $S_2$. If all the averaged vectors vanished,
+every such averaged exterior pairing at zero would vanish. Translate
+the tensor point to zero and dilate both scalar points outside the unit
+ball. This would force the averaged three-point function to vanish
+at all separated points, first on ordered tests and then by continuity.
+But $S_2(x,y)=c_\nu|x-y|^{-2\Delta}$ with $c_\nu>0$ by
+\eqref{mob} and non-Gaussianity, so some component of its derivative
+is nonzero.
+
+Finally a symmetric matrix fixed by $\cub$ is diagonal by the axial
+half-turns, and scalar by axis permutations. Its traceless part is zero.
+Thus the nonzero averaged family lies in $\proj_{\rm a}\cH$ at
+eigenvalue three, contrary to \eqref{gaps}. This proves
+Theorem~\ref{qft}.
+
+
+\section{The critical lattice model}\label{latsec}
+
+Theorem~\ref{lattice} requires control of the lattice covariance at
+all lengths, including the shortest ones. We first construct a
+decomposition whose scaled limit is explicit. We then prove that the
+block transformation on a changing mesh approaches a continuum map.
+Two identifications remain. The continuum map must give the law of P,
+and the mass obtained from the block transformation must be the
+thermodynamic critical mass.
+
+\subsection{Positive covariances of finite range}\label{cheb}
+
+Set $a=4$ and $\lambda=2a^2(1-\cos\vartheta)$ with
+$0\le\vartheta<\pi/2$ for the whole lattice band $0\le\lambda\le12$.
+Choose a nonzero nonnegative radial $B^{(4)}\in C_c^\infty(\R^4)$ supported
+in a ball of radius $R<1/(32a)$. Write $F$ for its radial Fourier
+transform and normalize $\int_0^\infty t|F(t)|^2\dd t=1$.
+Define
+\[
+ M(\eta)=2a^2(\cosh(\eta/a)-1),\qquad
+ \xi_j=a(\vartheta+2\pi j),\qquad b_s=\sin(\pi s)/\pi .
+\]
+Use the following nonnegative multiplier per $\dd\ell/\ell$,
+\begin{equation}\label{shell}
+ B_\ell(p)=b_s\ell^2\int_0^\infty 2\eta M(\eta)^{-s}
+       \sum_{j\in\Z}|F(\ell\sqrt{\xi_j^2+\eta^2})|^2\dd\eta .
+\end{equation}
+
+\begin{lemma}\label{decomp}
+The integral of $B_\ell$ over all lengths is $\lambda^{-s}$ almost
+everywhere. Its lattice Fourier coefficient $B_\ell^\vee(z)$ vanishes
+for $|z|_1>2aR\ell$. Put
+\[
+ U_s(P)=b_s\int_0^\infty 2t^{1-2s}
+             |F(\sqrt{|P|^2+t^2})|^2\dd t,\qquad u_s(x)=\int e^{iP\cdot x}U_s(P)\frac{\dd P}{(2\pi)^3} .
+\]
+For $\ell\ge1$, $P\in[-\pi\ell,\pi\ell]^3$ and each integer $m\ge0$,
+\begin{equation}\label{brill}
+ |\ell^{-2s}B_\ell(P/\ell)-U_s(P)|
+ \le C_m\ell^{-2}(1+|P|)^{-m}.
+\end{equation}
+The smooth radial function $u_s$ is positive definite, nonnegative, supported
+in $|x|\le2R$ and normalized by $P^{u_s}_{0,\infty}=C_\infty$,
+where the superscript replaces $u$ in the definition of $P_{a,b}$.
+\end{lemma}
+
+\begin{proof}
+In the Stieltjes formula substitute $m=M(\eta)$ for the resolvent
+parameter. The identity
+\[
+ \frac{\sinh r}{\cosh r-\cos\vartheta}
+ =\sum_{j\in\Z}\frac{2r}{(\vartheta+2\pi j)^2+r^2}
+\]
+follows by comparing the Fourier coefficients $e^{-r|n|}$. With
+$r=\eta/a$ it gives
+$\dd m/(\lambda+m)=\sum_j2\eta\dd\eta/(\xi_j^2+\eta^2)$.
+Integrating $\ell^2|F(\ell b)|^2$ in $\dd\ell/\ell$ gives $b^{-2}$.
+Tonelli's theorem proves the first assertion.
+
+For fixed $\eta$, the function of $\xi$ inside the sum before
+periodization is a line restriction of the Fourier transform of a
+scaled convolution square in four dimensions. Its one-dimensional
+inverse transform has support in $[-2R\ell,2R\ell]$. Periodizing
+in $\vartheta$ leaves frequencies $|n|\le 2aR\ell$. By evenness
+and the Chebyshev identity $\cos(n\vartheta)=T_n(\cos\vartheta)$,
+the result is a polynomial in $\lambda$ of degree at most
+$\lfloor 2aR\ell\rfloor$. This is the polynomial argument of
+\cite[Section 2, Lemma 2.7]{Bau}. Each power of the nearest-neighbor
+Laplacian increases the range by at most one. For $\ell<1$ only a
+diagonal term occurs and its integrated mass is at most $v$ by
+nonnegativity of the multipliers.
+
+Set $t=\ell\eta$ in \eqref{shell}. The new weight relative to
+$2t^{1-2s}$ is $(M(t/\ell)/(t/\ell)^2)^{-s}$, between zero and one
+and differing from one by at most $Ct^2/\ell^2$. Also
+$\ell a\vartheta(P/\ell)\asymp |P|$ and its difference from $|P|$
+is at most $C|P|^3/\ell^2$, by expansion at zero and compactness away
+from zero. For $j=0$ apply the mean value theorem to $|F|^2$,
+using that the Euclidean norm is Lipschitz. Throughout the segment
+the radius is comparable to $|P|+t$. For $j\ne0$ we have
+$\ell|\xi_j|\ge c\ell |j|$ and $|P|\le C\ell$. Taking $m+8$
+powers of rapid decay pays for the sum and $\ell^{-2}$.
+All the integrals are uniform for $3/4\le s\le4/5$. This proves
+\eqref{brill}.
+
+The multiplier $U_s$ is nonnegative and Schwartz, by differentiating
+the original four-dimensional transform. Integration in the fourth
+frequency against $|t|^{1-2s}$ amounts in position space to integrating
+$B^{(4)}*B^{(4)}$ against a positive constant times $|x_4|^{2s-2}$.
+This follows also by writing $|t|^{1-2s}$ as a positive mixture of
+Gaussians and transforming each one. It proves the support and sign
+claims. Finally substitute $t=\ell\eta$ in the continuum integral
+and use the normalization of $F$ to get
+\[
+ \int_0^\infty \ell^{2s}U_s(\ell p)\frac{\dd\ell}{\ell}
+ =b_s\int_0^\infty\frac{2\eta^{1-2s}}{|p|^2+\eta^2}\dd\eta
+ =|p|^{-2s}.
+\]
+\end{proof}
+
+At step $k$ put $H=L^k$, $d=H^{-1}$. For $x\in d\Z^3$ use
+\begin{equation}\label{meshcov}
+ C_k(x)=H^{2\Delta}\int_H^\infty B_\ell^\vee(Hx)\frac{\dd\ell}{\ell},
+ \qquad
+ \Gamma_k(x)=H^{2\Delta}\int_H^{LH} B_\ell^\vee(Hx)\frac{\dd\ell}{\ell}.
+\end{equation}
+At $k=0$ change both lower endpoints to zero. Then $C_0(0)=v$ and
+the split with $C_{k+1}$ holds on mesh points. Denote by $C^u,\Gamma^u$
+the continuum kernels for $u_s$. For estimates only, extend
+\eqref{meshcov} by using real $Hx$ in its Fourier integral, with
+superscript $e$. For $k\ge1$ and any fixed $j$,
+\begin{equation}\label{smoothlat}
+ \|C_k^e-C^u\|_{C_b^j}+\|\Gamma_k^e-\Gamma^u\|_{C_b^j}\le C_jH^{-2}.
+\end{equation}
+In fact, with $\ell=Hr$ and $P=\ell p$, an order $j$ derivative
+costs $r^{-j}|P|^j$. The measure and scaling give $r^{-2\Delta}$.
+The error has an extra $(Hr)^{-2}$ by \eqref{brill}, also for the
+omitted continuum tail outside the frequency cube by rapid decay.
+Integrate in $\dd r/r$. For $k=0$ the extra diagonal mass extends
+by a bounded constant multiplier on the frequency cube, giving every
+fixed derivative bound. On the mesh the range and single-length
+estimate imply
+\[
+ |\Gamma_k(x)|\le C(1+|x|)^{-2\Delta}\ind_{|x|\le L/16}.
+\]
+
+\subsection{Interpolating each fluctuation}\label{interp}
+
+The real-variable extension used for \eqref{smoothlat} need not have
+finite range. We use a different extension for the random fluctuation.
+In one variable choose an even smooth partition of unity
+$\sum_n\omega(t-n)=1$ supported termwise in $|t-n|<1$, by normalizing
+a bump positive on $[-1/2,1/2]$. At $n$ interpolate by the Lagrange
+polynomial on $n-10,\ldots,n+10$, multiply by $\omega(t-n)$ and sum.
+Take the tensor product in the variables $x_i/d$, denoting the result
+by $\cI_d$. It is cardinal, reproduces polynomials of separate degrees
+at most 20, uses points within $20d$ and commutes with mesh translations,
+coordinate reflections and permutations. For $0\le j\le10$,
+\begin{align}
+ \|\nabla^j\cI_d e^{ip\cdot x}\|_\infty&\le C_j|p|^j,\nonumber\\
+ \|\nabla^j(\cI_d-1)e^{ip\cdot x}\|_\infty&\le C_jd|p|^{j+1}.
+ \label{intbound}
+\end{align}
+The sum of absolute order $j$ derivatives of the coefficients is
+$O_j(d^{-j})$. At the evaluation point subtract the Taylor polynomial
+of degree $j-1$ for the first estimate and $j$ for the second. At
+$j=0$ in the first use bounded coefficient sum. The same proof uses
+local derivative bounds for general smooth functions.
+
+Interpolate independently at each step. For the interpolated covariance
+$\wt\Gamma_k(x,y)$ the term of length $r=\ell/H\ge1$ has mixed
+derivatives of total order $j$ bounded by $C_j r^{-2\Delta-j}$ for
+the derivatives needed below. Apply the first estimate on both
+exponentials in the spectral integral and use its absolute moments.
+The support is $|x-y|\le r/16+40d$. The extra diagonal term at
+$k=0$ has bounded derivatives and fixed range. Consequently for
+$j=|\alpha|+|\beta|$,
+\[
+ \sup_x\int|\partial_x^\alpha\partial_y^\beta
+ \wt\Gamma_k(x,y)|\dd y\le
+ \begin{cases}
+ K_1 L^{\dt}& j=0,\\
+ K_1& j\ge2
+ \end{cases}
+\]
+for $|\alpha|,|\beta|\le7$, and likewise with $x,y$ exchanged.
+This uses $\int_1^L r^{3-2\Delta-j}\dd r/r$ and $d\le1$.
+Diagonal traces on each unit block are bounded. Thus the covariance
+of the vector of derivatives in the regulator has bounded operator
+norm by Schur's test and trace $O(|X|)$. The component of order zero
+is weighted by $\kappa' L^{-\dt}$, and its cross terms are controlled
+by Cauchy--Schwarz for covariances. This proves the Gaussian input
+of Appendix~\ref{reginput} without real translation invariance.
+For large $L$ the total range is less than $L$. On any fixed finite
+block region the interpolated laws converge weakly in the field
+space to the smooth $\Gamma^u$ law. Equations \eqref{smoothlat} and
+\eqref{intbound} give convergence on point evaluations, and the
+uniform expected squared $W^{7,2}$ norm gives tightness in $W^{6,2}$
+by compact embedding. Point evaluations separate continuous fields.
+
+Use the twist of Section~\ref{possec} on the lattice of side $qL^J$.
+Start with the exact multiplier $\lambda^{-s}$ on its shifted grid.
+The finite-range terms periodize with signs. In final units the
+remaining coefficients, $H=L^J$, are
+\[
+ q^{-3}H^{-2s}\int_H^\infty B_\ell(P/H)\frac{\dd\ell}{\ell},
+ \qquad
+ P=\tfrac{2\pi}q(n_0,n_1+\tfrac12,n_2),\quad P/H\in[-\pi,\pi)^3.
+\]
+Since $|P|\ge\pi/q$, \eqref{brill} bounds these by
+$C_{q,m}(1+|P|)^{-m}$ for every fixed $m$. After interpolation,
+\eqref{intbound} gives the uniform trace bound \eqref{lasttrace}.
+The initial mesh field therefore has exactly the required Gaussian
+law when the independent interpolated fields are added with their
+scale factors.
+
+\subsection{The transformation with mesh volume}\label{meshstep}
+
+Use $\sigma_d=d^3\sum_{x\in d\Z^3}\delta_x$ in the potential, in
+$Q$ and in all local extractions. Keep Lebesgue measure in the
+Sobolev regulator. Each block has mesh mass one, centroid at its
+center and no sites on its boundary, since $H$ is odd. Scaling by
+$1/L$ sends $\sigma_d$ to $L^3\sigma_{d/L}$. Allow every continuous
+background in the field space of Appendix~\ref{localinput}. If the
+full density depends only on current mesh values, its expectation at
+$\zeta+\vp_-$ depends only on the next mesh values. By induction
+from the bare density we can choose a fresh interpolation at every
+integration. Individual activities may depend on derivatives.
+
+We verify the estimates in the order of Appendix~\ref{inputs}. The
+points requiring uniformity in $L$ are the regulator bounds, the
+Taylor gains on small sets and the change of kernel norm.
+Set $\omega_j=(6j+1)/4$ and
+\[
+ \|\ww\|_d=\max_{1\le j\le3}\sup_{x\in d\Z^3}
+        (|x|\vee d)^{\omega_j}|w_j(x)|.
+\]
+Use the next mesh in the output. Scaling gives the factor
+$L^{2j\Delta-\omega_j}\le L^{-1/4}$ even at zero. At each new mesh
+point $v_j(x)=(L^{2\Delta}C_k(Lx))^j-C_{k+1}(x)^j$ has radius at
+most $1/16$ and absolute value at most
+$K\min(L,|x|^{-1})^{2j\Delta}$, using $L$ at zero. This proves the
+uniform $K_v$ bound.
+
+\paragraph{Regulator and pointwise estimates.}
+The Gaussian bounds were verified in Section~\ref{interp}. In the
+small-set pointwise estimate choose a remaining site of value bounded
+in modulus by $(2\int_{\rm remaining}|\vp|^4\dd\sigma_d)^{1/4}$
+when the remaining mass is at least $1/2$. Join it to any point by
+segments through the touching blocks. The oscillation costs at most
+a constant times the Sobolev norm of the gradient. A small removed
+fine set takes away at most $8L^{-3}$ of the new mass. These are the
+two ingredients of the pointwise bound for the background. The
+fluctuation average in the Gaussian estimate is still the continuous
+$L^2$ average. The potential inequalities and \eqref{pfactor} use
+only pointwise estimates and unit mass, so the same powers hold.
+The Taylor estimate \eqref{taylor} uses continuous directions as before.
+
+\paragraph{Kernel integrals.}
+Evenness and uniform second derivatives of $C_k^e$ give
+$|C_k(0)-C_k(x)|\le K|x|^2$. In \eqref{qdef} both Wick differences
+vanish to second order in $|x-y|$, also after field differentiation.
+For two touching blocks join $x$ and $y$ through a common point,
+using the common endpoint in each differing coordinate and $x_i$
+in identical intervals. Both segments have length at most $|x-y|$.
+The field differences cost one power each and covariance differences
+cost two. This also proves vanishing at a coincident site. For $0<b<3$,
+\begin{equation}\label{dyad}
+ \int_{|x|\le r}(|x|\vee d)^{-b}\dd\sigma_d(x)\le C_b r^{3-b},
+ \qquad d\le r\le1 .
+\end{equation}
+Sum the shells of radii $2^i d$, with at most $C2^{3i}$ sites in
+each ball. The exponents for the three integrands are $7/4,5/4,11/4$.
+The estimate includes the diagonal of the first term. This gives
+all three bounds of Appendix~\ref{qinput}, including the one with
+an exponential difference by fractionally allocating the quartic
+weight. For $v_j$ split at $1/L$ on the new mesh. The inner mass is
+$O(L^{-3})$ and the outer dyadic sums give
+$|a_{2,k}|\le K\log L$, $|a_{3,k}|\le K L^{3/2}$,
+$\int |v_4|\dd\sigma_{d/L}\le K L^{3-2\eps}$.
+
+\paragraph{Extraction and symmetry.}
+Independence on separated covers and the unchanged block graph give
+the connected sum bounds. The Wick split holds at each site pair,
+including coincidence. The multiplicities in \eqref{fq} are unchanged.
+For fixed $x$ the sum of $v_j(x-y)$ over $y$ with mesh volume is
+constant. Transport of the old kernel evaluates it at $L(x-y)$
+exactly. In the subtraction \eqref{probes} use the continuous directions
+$1,x_j$. The centroid is unchanged. The term
+$\vp\partial_j\vp$ is evaluated at the sites. Reflection about the
+center of a specified fine block pairs all small sets containing
+that block, changing the sign of $r_{\nabla,j}$ under the $j$th
+reflection. The fluctuation interpolation respects this symmetry
+and integer translations. Thus the mixed coefficient sums to zero
+on each fine block, also when the reflected sets have different
+covers. In particular the total potential contains no derivative.
+This proves \eqref{flow} with mesh sums.
+
+\paragraph{The remainder.}
+The mixed term must still be bounded before it cancels, because
+extraction uses separate complex parameters for separate sets.
+For a new block $B$ the needed estimate is
+\[
+ \int_B(|\psi|+h)(|\nabla\psi|+h)\dd\sigma_{d/L}
+ \le C\left(\int_B|\psi|^4\dd\sigma_{d/L}+h^4\right)^{1/4}
+       \big(h+C\|\nabla\psi\|_{W^{5,2}(B)}\big).
+\]
+This follows by H\"older and continuous Sobolev embedding.
+Use the entire block to majorize a rescaled subset. All fixed powers
+of $L$ can enter $C_L$ here. Write $b=\bg$ for the comparison coupling.
+By \eqref{probes} and \eqref{taylor} the coefficient is $O_L(b^{d_R})$.
+With $h=cb^{-1/4}$, Young's inequality bounds the product by
+\[
+ C_L b^{7/4-\eta}\left(1+b\int_B|\psi|^4\dd\sigma_{d/L}
+              +b^{1/2}\|\nabla\psi\|_{W^{5,2}(B)}^2\right).
+\]
+At zero field the cost is $C_L b^{d_R}$. Thus the stability tests
+of Appendix~\ref{stepinput} hold on each contour, with the potential
+on each uncovered block paying for the local factors there.
+
+For the linear part, subtracting the probes annihilates the indicated
+Taylor coefficients on the full continuous field space. An affine
+expansion of each scaled direction along the block paths therefore
+gives $L^{-2\Delta-2}$ at order two, $L^{-4\Delta-1}$ at order four
+and at least $L^{-6\Delta}$ at higher even orders. The uncovered mass
+bound above permits \eqref{taylor} for the entire derivative sum.
+There are at most $L^3$ fine roots. Large supports have the covering
+gain of Appendix~\ref{sumsinput}. This proves \eqref{rest} with the
+same uniform type of $K_0$. The dominated finite integrals give
+complex line holomorphy. The quotient argument of Section~\ref{closing}
+applies since the interpolated range is less than $L$ and all local
+subtractions have the same supports.
+
+\paragraph{Marks and sources.}
+The occupation and extraction estimates just proved give the marked
+bounds of Appendix~\ref{markinput} by keeping one factor distinguished.
+The constant probe uses the same remaining mass condition. For a
+mesh source $j$ supported in the marked region,
+$\Var\zeta(j)\le K\|j\|_1^2$ with total variation on the right.
+The exponential source estimate thus holds by the same Gaussian
+moment bound. The new source is the image under division by $L$
+multiplied by $L^{-\Delta}$. This proves \eqref{iter} on a late
+orbit in the quarter box.
+
+\paragraph{The reference center.}
+By \eqref{smoothlat} and the midpoint sum for the smooth limiting
+$v_2$, $|a_{2,k}-a_2^u|\le C_L L^{-k}$ for $k\ge1$. At $k=0$ use
+$C_L$. Write
+\[
+ b_*=\frac{L^{\eps}-1}{L^{2\eps}a_2^u}.
+\]
+Formula \eqref{centerformula} follows for $u_s$ by differentiating
+the squared shell integral. In radial variables
+$r(C^u)'=u_s-2\Delta C^u$. Integrate the derivative of $r^3(C^u)^2$
+up to one and use $C^u(1)=c_\Delta$ to obtain
+\[
+ \int_{\R^3}u_s C^u=2\pi c_\Delta^2
+       -2\pi\eps\int_0^1r^2 C^u(r)^2\dd r .
+\]
+The same identity holds for $u$. Hence $b_*\asymp\eps$ and
+$|b_*-\bg|\le C_L\eps^2$. This calculation uses no square root of
+the three-dimensional kernel.
+
+
+\subsection{A coupling interval independent of \texorpdfstring{$\eps$}{epsilon}}\label{moving}
+
+Near $b_*$ the proof of Section~\ref{closing} works with $\sum L^{-k}$
+in place of $\sum L^{-2k}$. For a fixed positive bare coupling and
+arbitrarily small $\eps$ this neighborhood is insufficient. We prove
+the stronger statement directly. The radius for differentiating the
+activity will change at every step.
+
+\begin{lemma}\label{movingl}
+There is a fixed $g_0>0$ such that, for $0<g<g_0$ and all sufficiently
+small $\eps>0$, a mass $\mu_{\lat}(g)$ gives a ten-derivative trajectory
+eventually staying in the quarter box about $b_*$. It has
+$|\mu_{\lat}(g)|\le C_Lg^2$. For $g_1<g_2$ sufficiently near any
+$g$ in this interval,
+\begin{equation}\label{lip}
+ |\mu_{\lat}(g_2)-\mu_{\lat}(g_1)|
+ \le(\eps g_2/b_*)^{1/2-\delta}|g_2-g_1| .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+First separate the two small parameters in the local estimates. In
+\eqref{domain} let $b$ be any number in $(0,g_0]$ and $h=cb^{-1/4}$.
+We justify \eqref{rest} at this radius without the sufficient condition
+$b\le A_*\eps$ used in P. We do not apply the reference contraction
+outside its box.
+
+The Schur and trace bounds, the covering inequality and the rescaling
+of derivatives use only $7/10\le\Delta\le3/4$. In the potential estimate
+one needs $K'_0c^4+K_0c^2b^{1/2}+K_0 b$ small, and $C_L b$ small
+at $\HS$. The rescaled coefficients have $L^{\eps}\le2$ and
+$L^{\dt}|\mu|\le C_L b^{2-\delta}$. The fractional potentials obey the
+same estimates with their respective fractions since $1-t^2\le2(1-t)$.
+Thus the powers in \eqref{pfactor} and the kernel costs use just
+$|g|\le3b/2$, the bounds in \eqref{domain}, and $b h^4=c^4$.
+In \eqref{taylor}, $(\HS/h)^n\le C_L b^{9/4}$ after making $h\ge\HS$.
+The coefficient probes cost $|\alpha_j|\le C_L b^{d_R}$.
+
+For the nonlinear estimates write $z$ for the interpolation radius.
+The two additional activity bounds beyond the block difference are
+\begin{align*}
+ C_L\{z^2 b^{1/2}+z^3(b^{3/4}+b^{3/4-\eta})\},\\
+ C_L\{z^2 b^2+z^3(b^3+b^{11/4-\eta}+b^{3-\eta})\}.
+\end{align*}
+The stability costs, apart from a fixed extraction radius, are
+$C_L(z^2b+z^3b^{7/4-\eta})$ and
+$C_L(z^2b^2+z^3b^{11/4-\eta})$. Section~\ref{meshstep} proves this
+also for the mixed derivative. Use $c_L$ times the following radii,
+with the first column for the activity with $R=0$.
+\[
+\begin{array}{c|cc|cc}
+ &\text{cubic}&\text{tail}&\text{cubic cost}&\text{tail cost}\\ \hline
+ h&b^{-1/4}&b^{-1/4+\eta/3}&b^{3/4}&b^{1-4\eta/3}\\
+ \HS&b^{-1+\delta/2}&b^{-11/12+\eta/3}
+                 &b^{3-3\delta/2}&b^{11/3-4\eta/3}
+\end{array}
+\]
+In the first column delete the $R$ and $F_R$ terms. In the second
+column $z^3b^{3/4-\eta}$ or $z^3b^{11/4-\eta}$ becomes $c_L^3$.
+For the last radius $z^2 b^{2-\delta}$ has exponent
+$1/6-\delta+2\eta/3>0$. Thus every input of the connected sums
+is small by the prefactor or a positive power of $b$. The cubic
+and tail costs follow by inverse third and fourth powers. The last
+change of potential and coupling in Appendix~\ref{stepinput} uses
+only $|g'-L^{\eps} g|+|\mu'-L^{\dt}\mu|\le C_L b^2$. This proves both
+lines of \eqref{rest} with $b$ independent of $\eps$. All constants
+needed before $L$ is chosen are uniform.
+
+Now put $\lambda_0=L^{\eps}$, $a_*=L^{2\eps}a_2^u$ and let
+\begin{equation}\label{sequence}
+ b_0=g,\qquad b_{k+1}=b_k r_k,\qquad r_k=\lambda_0-a_*b_k,\qquad
+ e_k=\eps b_k/b_* .
+\end{equation}
+At fixed $L$, $a_*$ is bounded above and bounded away from zero.
+Take $g_0$ small enough for the quadratic map to be strictly increasing
+on $[0,g_0]$, then take $\eps$ so small that $b_*<g_0/2$.
+The sequence tends monotonically to $b_*$ from either side.
+We have $r_k=1+O_L(\eps+g_0)$ and $e_k\asymp b_k$, with comparison
+constants available from \eqref{centerformula} for $\eps\log L\le\log2$.
+
+Use \eqref{box} with center $b_k$, weight parameter $e_k$ in place
+of $\eps$, and radius $h_k=cb_k^{-1/4}$. The complex unit box is
+in \eqref{domain} with $b=b_k$ by the choice of $A_*$. For a fixed
+output the change of radius from $h_k$ to $h_{k+1}$ costs at most
+$\max(1,r_k^{-10/4})$, directly in the finite derivative sum.
+The star radius stays fixed. In particular this estimate remains
+valid when the reference coupling decreases.
+
+For $x_k=(g_k-b_k)/e_k^{3/2}$, subtract \eqref{sequence} from
+\eqref{flow} and divide by $e_{k+1}^{3/2}$ to get on the quarter box
+\begin{align}
+ |x_{k+1}|&\le d_k|x_k|+C_L b_k^{d_R-3/2}
+                         +C_L b_k^{1/2}L^{-k},\nonumber\\
+ d_k&=\frac{\lambda_0-2a_*b_k}{r_k^{3/2}} .\label{quart}
+\end{align}
+The squared deviation costs $O_L(b_k^{3/2})$ and is included in
+the first error. Convexity gives $r^{3/2}\ge1+3(r-1)/2$, whence
+\[
+ d_k\ge0,\qquad 1-d_k\ge
+ \frac{\lambda_0-1+a_*b_k}{2r_k^{3/2}}\ge c_L(\eps+b_k).
+\]
+Since $d_R-3/2>1$, the first error is at most $(1-d_k)/64$.
+The sum of the last errors is at most $1/64$ on decreasing $g_0$.
+Thus $x_0=0$ implies $|x_k|\le1/32$ up to a mass exit.
+
+Divide the large-field and star estimates by $e_{k+1}^{d_R-2}$
+and $e_{k+1}^{d_R}$, respectively. On the complex unit box the larger
+of the resulting bounds is at most
+\[
+ (1+O_L(\eps+g_0))K_0 L^{-(1-\eps)/2}
+       (1+C_L b_k^{1/4})+C_L b_k^\eta .
+\]
+The extra $1/4$ comes from $b_k^{9/4}e_k^{-2}$.
+Choose $L$ large and then $g_0,\eps$ small to make this less than
+$1/32$. The kernel coordinate on the quarter box is at most
+$1/8+L^{-1/4}/4<1/6$.
+
+The scaled mass multiplier is $L^{\dt} r_k^{-(2-\delta)}>4$, with
+error $O_L(b_k^\delta)$. On the half box the Lipschitz constant
+of this error is $C_Lb_k^\delta$ by Cauchy's formula on the complex
+unit box. The normalized remainder has Lipschitz constant at most
+$1/4$ there. The nonlinear quartic error in \eqref{quart} has
+Lipschitz constant $C_L(b_k^{d_R-3/2}+b_k^{1/2}L^{-k})$ by applying
+the formula to the signed error before taking absolute values.
+The kernel difference contracts. Thus nonmass differences grow by
+at most twice the full difference, and a dominant mass difference
+stays dominant and expands by at least three. The nested-interval
+argument of Section~\ref{closing} now gives exactly one initial mass
+staying in these boxes. Summing backwards and using
+$b_{k+j}\le b_k\lambda_0^j$ gives
+\[
+ |\mu_k|\le C_L b_k^2\sum_{j\ge0}L^{-(j+1)\dt}\lambda_0^{2j}
+ \le C'_L b_k^2.
+\]
+The strict margins, $b_k\to b_*$ and $e_k\to\eps$ give eventual
+membership in the ordinary quarter box. The time of entry may depend
+on $g,\eps$.
+
+For two nearby initial couplings the monotonicity of the map and the
+decrease of its ratio give
+$1\le b_k(g_2)/b_k(g_1)\le g_2/g_1$ at every $k$.
+In the boxes for $g_2$ the smaller trajectory lies in the half box
+if the pair is sufficiently close to the fixed $g>0$. To check this,
+the normalized shift of center is bounded by
+$C_L(g_2/g_1-1)/\sqrt{\min(g_2,b_*)}$ and the differentiation radius
+for $g_2$ is smaller. All weight ratios tend uniformly to one.
+The dominant mass cone therefore excludes an initial scaled mass
+difference greater than the initial scaled quartic difference.
+This is \eqref{lip}.
+\end{proof}
+
+For later use, sources inserted before entry into the fixed box
+still have finite cost for fixed $g,\eps$. In the rooted sums the
+ordinary block difference and activity have costs $C_L b_k^{1/4}$
+and $C_L b_k^{1/2}$, and crossing factors cost $C_L b_k$ at radius
+$c_L/b_k$. The source exponential is on the distinguished factor
+only, costing $C_{L,\|j\|_1}$ by Gaussian moments. Apply the same
+finite change of differentiation radius. There are only finitely
+many early steps. The lifting and remainder bounds on the twisted
+box hold throughout.
+
+\subsection{Convergence on varying arguments}\label{compact}
+
+Consider any sequence $N\to\infty$. We show that at each fixed offset
+$i\in\Z$ the data at $N+i$ approach the continuum fixed point for
+$u_s$. We only need convergence of the activities and their derivatives
+through order nine when the background and all directions converge
+in the field space on any fixed polymer. Norm convergence on a varying
+mesh would be a much stronger requirement.
+
+First unfold the kernel recursion from $\ww_0=0$. A summand transported
+through $l$ further steps has mesh norm at most $K_v L^{-l/4}$.
+For fixed $l$ equation \eqref{smoothlat} gives convergence at converging
+mesh points away from zero. The limit for component $j$ is consequently
+\[
+ \sum_{l\ge0}L^{2j\Delta l}v_j^u(L^l x),\qquad x\ne0.
+\]
+For $Q$ and its derivatives the part $|x-y|\le r$ is bounded by
+$C r^{1/4}$ on bounded Sobolev sets, uniformly for $d\le r$, by
+\eqref{dyad}. Off this region take Riemann sums, using a smooth
+cutoff if necessary. The local term $F_Q$ converges as well, since
+at fixed $L$ its $v_j$ are bounded even at zero.
+
+For each integer offset and each finite polymer choose a countable
+dense set of backgrounds and directions in its separable field space.
+Extract a common subsequence on which $g,\mu$ and all evaluations
+of $R$ through derivative nine on these sets converge. Such values
+are bounded by the late box estimates. On a bounded Sobolev ball,
+the tenth derivative bound and the segment formula give Lipschitz
+bounds in the background, through order nine, in the $\sharp$ norm.
+Multilinearity gives continuity estimates in each direction by
+telescoping, uniform for bounded directions. Approximation by the
+dense sets proves convergence on all convergent arguments. The
+$\sharp$ bounds and Lipschitz estimates pass to the limit by first
+fixing directions and then taking suprema. Integrating along each
+segment identifies the successive derivatives. The Lipschitz bound
+on the next derivative gives the Fr\'echet remainder estimate in the
+Sobolev norm. Taking finite suprema and sums before the limit, then
+increasing them, gives the full nine-derivative quarter-box bound.
+No compactness of an infinite-dimensional norm ball is used.
+
+On a fixed output support there are finitely many fine blocks and
+a bounded buffer for the local coefficients. Couple the converging
+Gaussian laws of Section~\ref{interp} on that region by the Skorokhod
+representation theorem. The fluctuation fields converge almost surely
+in the separable Sobolev space. At these varying arguments all input
+derivatives converge as just proved. Mesh integrals in the potential
+and the probes converge, including first derivatives of fields in
+the mixed local subtraction by Sobolev embedding. In each Gaussian
+expectation the product regulators occupy blocks with disjoint interiors.
+The increased-parameter version of Appendix~\ref{reginput} gives a
+uniform $L^{1+\xi}$ bound for some $\xi>0$ on this fixed region.
+Take limits first in the small-set expectations and then in the
+finite extraction formulas. The limit therefore satisfies the continuum
+recursion simultaneously for every integer $i$.
+
+For $u_s$ the inputs to the autonomous estimates of
+Appendix~\ref{stepinput} hold by Lemma~\ref{decomp}, the smooth shell
+bounds and the positive center formula. The proof of contraction uses
+only these estimates. Two forward orbits staying in the quarter box
+cannot have a nonzero mass-dominant difference, so their distance
+contracts by $1-\eps$ at every step. In particular a bounded two-sided
+orbit agrees with its shift, by comparing from $i-l$ and letting
+$l\to\infty$. It is constant, and the same argument proves uniqueness.
+Every subsequence therefore has the same limit. This also proves the
+asserted convergence for the original sequence.
+
+
+\subsection{Sources and independence of the decomposition}\label{same}
+
+There are two limits in this comparison. The mesh sources first
+give the continuum functional for $u_s$. We then show that changing
+the continuum shell to the reference $u$ leaves that functional
+unchanged. The second step is necessary because positivity of $U_s$
+does not by itself supply a compactly supported smooth convolution
+square root in three dimensions.
+
+\paragraph{The mesh source.}
+Write $\E^{\lat}_T$ for the twisted Gaussian law tilted by the Wick
+potential of \eqref{ham} at the tuned mass. Let $H=L^N$, $J=N+m$
+and use $f\dd\sigma_{1/H}$ as the source in observation units. The
+translation covariance of the first $N$ integrations for $N\ge1$ is
+\[
+ D_H(x)=H^{2\Delta}\int_0^H B_\ell^\vee(Hx)\frac{\dd\ell}{\ell},
+ \qquad x\in H^{-1}\Z^3 .
+\]
+It has radius at most $1/16$. The measures $D_H\dd\sigma_{1/H}$
+have uniformly bounded variation and converge weakly to
+$P^{u_s}_{1,\infty}\dd x$. For $\ell\ge1$ the bound on a single
+coefficient is $C\ell^{-2\Delta}$ on at most $C\ell^3$ sites.
+Thus the total variation for $\ell<\delta' H$, including the diagonal
+mass, is at most $C((\delta')^{\dt}+H^{-\dt})$.
+On $\delta'H\le\ell\le H$ use Fourier inversion in \eqref{brill}
+at each $\ell/H$, take Riemann sums and integrate by domination.
+Let $\delta'\downarrow0$.
+
+The smooth shift
+\[
+ H_N(x)=\int D_H(y) f(x-y)\dd\sigma_{1/H}(y)
+\]
+agrees with the exact translation at all sites. This suffices since
+the entire unmarked expression depends only on the mesh. Every fixed
+derivative converges uniformly on a common compact support to that
+of $P^{u_s}_{1,\infty}*f$. The translated derivatives of the test
+form a compact family on the support of the measures. The first
+Gaussian variance converges by the same argument. After $i$ further
+steps the source is the pushforward of $f\dd\sigma_{1/H}$ by
+$\scal_{L^{-i}}$, multiplied by $L^{-i\Delta}$. Its pairing with
+converging interpolated fields converges for each fixed $i$.
+The tail of subsequent variances from $i\ge l$ is at most
+$C_f\sum_{i\ge l}L^{-2i\Delta}$.
+
+Apply \eqref{iter}--\eqref{tail} and \eqref{last}. For fixed $i$,
+truncate the diameters as in Section~\ref{ident}. The rooted bounds
+in Section~\ref{meshstep} retain the spare weight for the initial
+shift, giving error $C_i2^{-R_0/2}$. After truncation all sets lift
+and Section~\ref{compact} gives convergence on varying arguments.
+The Gaussian source factors have bounded moments of every fixed order
+by their variance bounds, so the same uniform integrability argument
+applies. This proves
+\begin{equation}\label{meshlimit}
+ \lim_{N,m\to\infty}\E^{\lat}_{qL^{N+m}}
+            e^{X_{L^N}(f)}=\St^u_\infty(f).
+\end{equation}
+Here $\St^u_\infty$ is defined by the limiting scalar coefficients
+at the $u_s$ fixed point and the factor $e^{(f,C_\infty f)/2}$.
+For fixed $N$ the limit as $m\to\infty$ also exists. At each fixed
+step the lifted data then stabilize, and \eqref{tail} applies after
+the finite initial segment of Lemma~\ref{movingl}. For $N=0$ start
+with zero shift and arbitrary real source values at finitely many
+sites. These conclusions hold uniformly for compact families of
+smooth tests on a common compact support. For any sequence in such a
+family one can take a convergent subsequence and repeat the argument
+on the varying tests.
+
+\paragraph{Comparing two continuous decompositions.}
+For $u_s$ and $u$ use one common radial nonnegative smooth probability
+density $\rho_*$ of radius at most $1/16$ in three dimensions. Use it
+in place of $\rho$ in Section~\ref{possec}. Both decompositions have
+the smooth covariance bounds there. For lengths below one, moving
+the derivatives onto $\rho_* *\rho_*$ gains the volume $\ell^3$.
+For the later comparison couple the fluctuations by smoothing, as in
+Section~\ref{closing}. This verifies all inputs of the smooth tuning
+argument for each decomposition. They produce respectively
+$\St^u_\infty$ and the Laplace functional of $\nu_\eps$, by the
+fixed-step proof of Section~\ref{ident}. Their bare twisted Gaussian
+laws and Wick constants agree exactly at every volume, by the
+normalization of the full spectra. The two quartic windows intersect
+since the centers differ by $O_L(\eps^2)$. Fix a common quartic in
+the intersection, for example the midpoint.
+
+We prove equality of the two tuned bare masses. If equality failed
+for arbitrarily small $\eps$, take such a sequence decreasing to
+zero. Run both bare masses through the first decomposition. The
+first trajectory is tuned. The initial mass difference in box units
+is $O_L(\eps^\delta)$, and it dominates all other differences.
+Stop one step before it first exceeds $1/8$ in these units, at step
+$l$. Up to this step the second trajectory is in the quarter box,
+since the first mass is $O_L(\eps^2)$ and the other coordinates have
+the bounds of Section~\ref{closing} while the mass stays inside.
+The cone gives expansion by at least three and at most $2L^{\dt}$.
+Consequently $l\to\infty$ and the second trajectory in the first
+decomposition has
+\begin{equation}\label{exit}
+ |\mu_l|\ge c_L\eps^{2-\delta}.
+\end{equation}
+
+Compute the law with the \emph{second} bare mass on a box of side
+$qL^l$ by both decompositions. Stop at $l$ with the remaining field
+integrated on side $q$. In these units let $P_l^{\rm tor}$ be the
+common full free covariance, $H_f=P_l^{\rm tor}*f$, and $\Pi_l$
+the remaining covariance in each computation. Then
+$d_l=C_l(0)-\Pi_l(0)$ is common as well. Each integrated covariance
+has exactly one diagonal image. Subtracting the two telescoping
+splits shows that $d_l$ is $L^{2l\Delta}$ times the difference between
+the infinite and twisted bare free variances. It is bounded by the
+separate uniform bounds for $C_l(0)$ and $\Pi_l(0)$.
+
+Fix one nonzero real smooth $f$ supported in a small ball inside the
+box. For $0\le t\le2$, each computation gives
+\begin{align}
+ \log \E e^{t\vp_{L^l}(f)}
+   ={}&\tfrac12 t^2(f,P_l^{\rm tor}f)-t^4g_l\int H_f^4
+   \nonumber\\
+     &+t^2(6d_lg_l-\mu_l)\int H_f^2+O_{q,L,f}(\eps^2).
+ \label{detect}
+\end{align}
+Here the expectation is in the common tilted law, and integrals are
+over side $q$. This is the fixed-volume counterpart of the estimate recorded in
+Appendix~\ref{pointinput}. We give its proof since the remaining
+covariance has no range restriction. Translate the full
+Gaussian. After taking out its variance factor the ratio is
+$\E\cZ_l(\psi+tH_f)/\E\cZ_l(\psi)$. The shifted frequency grid and
+rapid decrease of the test coefficients bound all needed derivatives
+of $H_f$ uniformly. By \eqref{taylor} applied at $\psi+tH_f$,
+each activity has size bounded by an integrable regulator times
+\[
+ C_{q,L,f}\big(\eps^2+(\HS/h)^9\eps^{1/2}\big)=O_{q,L,f}(\eps^2).
+\]
+For this use of the fluctuation regulator its extra zeroth-order
+coefficient is $\kappa' L^{-\dt}\le\kappa$. Products on disjoint
+interiors are integrable by \eqref{lasttrace}. The nonempty families
+therefore cost $O_{q,L,f}(\eps^2)$. In the empty family expand
+$e^{-V_l}$ to first order, using the lower bound on $V_l$ and its
+$O_{q,L,f}(\eps^2)$ second moment. The changes in the Gaussian
+averages of the Wick square and fourth power are $t^2H_f^2$ and
+$t^4H_f^4-6d_l t^2 H_f^2$. Subtract the unshifted value and take
+the logarithm. This proves \eqref{detect}.
+
+At a fixed shifted frequency where $\wh f$ is nonzero the smoothing
+factor tends to one. Parseval and Cauchy--Schwarz give positive
+lower bounds for both integrals. Evaluating at $t=1,2$ separates
+the two coefficients, so the values of $g_l$ and $\mu_l$ in the
+two decompositions differ by $O_{q,L,f}(\eps^2)$. The second
+decomposition is tuned and has $|\mu_l|=O_L(\eps^2)$, contradicting
+\eqref{exit}. The bare masses thus agree for all sufficiently small
+$\eps$. The two sequences of finite-volume laws are identical.
+Taking their limits identifies $\St^u_\infty$ in \eqref{meshlimit}
+with the Laplace functional of $\nu_\eps$.
+
+\subsection{Gibbs states and criticality}\label{dlr}
+
+We now remove the twist, pass to arbitrary real observation scales and
+identify the tuned mass. The finite twisted systems need no
+ferromagnetic correlation inequalities. We use those inequalities
+only for the infinite-lattice specification and its free restrictions.
+
+\paragraph{The conditional equations.}
+Extend a finite sample to $\Z^3$ by the sign rule. At $N=0$ the
+fixed-scale limit following \eqref{meshlimit} gives all local Laplace
+transforms. Doubled sources give uniform integrability, hence
+convergence in distribution and of all local moments. Consistency
+defines a law $\pi$. The signed extension is stationary since translations
+preserve the Gaussian covariance and the sum of the even potentials.
+The limit is stationary and invariant under field reversal.
+
+Write $J_z=-\mathsf A_{0z}$ for $z\ne0$, $J_0=0$, $D_0=\mathsf A_{00}$. The formula
+\[
+ \lambda^s=\frac{s}{\Gamma(1-s)}
+       \int_0^\infty(1-e^{-t\lambda})\frac{\dd t}{t^{1+s}},
+\]
+with Euler's gamma function gives $J_z>0$ for every $z\ne0$, since
+the continuous-time walk can reach $z$ at every positive time.
+On smooth dyadic annuli of radius $r$ about the frequency origin,
+order $j$ derivatives of the symbol with cutoff cost $C_j r^{2s-j}$.
+Integrating by parts $m>3+2s$ times along the largest component of
+$z$ bounds one coefficient by
+$C_m r^{3+2s}(1+r|z|)^{-m}$. Sum on either side of $|z|^{-1}$
+and use rapid decay on the remaining smooth part of the torus.
+Thus $J_z\le C(1+|z|)^{-3-2s}$ and $\sum_z J_z=D_0$ by evaluation
+at zero. The twisted precision matrix is the signed periodization
+of $\mathsf A$ by absolute Fourier convergence.
+
+For a finite set $E$ the desired conditional density in variables
+$t=(t_x)_{x\in E}$ is proportional to
+\[
+ \exp\left\{-\tfrac12(t,\mathsf A_{EE}t)
+  -\sum_{x\in E}(g\wk{t_x^4}_v+\mu_{\lat}(g)\wk{t_x^2}_v)
+  +\sum_{x\in E}t_x\sum_{y\notin E}J_{x-y}\phi_y\right\}\dd t .
+\]
+The external sums are absolutely convergent almost surely by the
+first moment bound. The internal matrix in the finite conditional
+density tends to $\mathsf A_{EE}$ since its nonzero images have vanishing
+total weight. For the external field, first keep only distances
+$\le R_0$, taking the volume large enough that these sites are
+ordinary representatives. The omitted part costs in $L^1$ at most
+$C_E\sup_T\E_T^{\lat}|\phi_0|\sum_{|z|>R_0}J_z$. Images of internal
+sites belong to the internal matrix and satisfy the same tail bound
+on their coefficients. Expectations of bounded continuous tests in
+this conditional kernel are bounded continuous functions of the
+matrix and external field, by quartic domination on compact parameter
+sets. Use Markov's inequality to restrict these parameters to a
+compact set, then uniform continuity to truncate the tail. Multiplying
+by any bounded continuous exterior cylinder test, pass to infinite
+volume and then let $R_0\to\infty$. The monotone class theorem gives
+the Dobrushin--Lanford--Ruelle equations.
+
+In particular every finite marginal is absolutely continuous. By
+stationarity and the second moment, cubic averages of $\phi_z^2$
+converge almost surely to a finite conditional expectation by the
+multiparameter ergodic theorem. A graph ball in the nearest-neighbor
+graph lies in a cube of comparable volume, hence
+$\sup_{n\ge1}|B_n|^{-1}\sum_{z\in B_n}\phi_z^2<\infty$ almost surely.
+Together these are precisely the temperedness conditions of
+\cite[(1.6) and Definition 1.1]{GPPS}.
+
+\paragraph{Convergence as distributions.}
+The joint and fixed-$N$ limits in \eqref{meshlimit} give the same
+large-$N$ Laplace limit under $\pi$ by taking $m\to\infty$ first.
+For $\Lambda=L^N r$, $1\le r\le L$, use
+$f_r(x)=r^{\Delta-3}f(x/r)$. This is a smooth compact family and
+$\nu_\eps$ is invariant under all dilations. Thus all compact-test
+joint laws and moments converge through real scales.
+
+Each $X_\Lambda$ is almost surely tempered by the square-average
+bound. On tests supported in a fixed compact cube the continuous
+linear maps $f\mapsto X_\Lambda(f)$ into $L^2(\pi)$ are pointwise
+bounded for $\Lambda\ge1$ by moment convergence and, on bounded
+scale intervals, by the finite sums. Uniform boundedness on this
+Fr\'echet space gives a common finite derivative seminorm. For a
+translated unit cube, split its displacement into a lattice translation
+in $\Lambda^{-1}\Z^3$ and an error at most $\sqrt3/\Lambda$.
+Stationarity reduces the estimate to one slightly larger fixed
+cube. A smooth partition of unity on these cubes and summable
+Schwartz weights give $\|X_\Lambda(f)\|_2\le C|f|_r$ for some fixed
+$r$. The characteristic functionals are equicontinuous at zero.
+Compact-test density and the L\'evy continuity theorem on the
+nuclear Schwartz space give \eqref{weak}.
+
+\paragraph{The state at the tuned mass.}
+For nonzero nonnegative compact smooth $f$, moment convergence gives
+\begin{equation}\label{variance}
+ \Var_\pi\sum_z f(z/\Lambda)\phi_z
+       \sim S_2(f,f)\Lambda^{6-2\Delta},\qquad S_2(f,f)>0 .
+\end{equation}
+Use the single-site density proportional to
+$e^{-gt^4-A_g t^2}\dd t$ with
+\[
+ A_g=D_0/2-6vg+\mu_{\lat}(g).
+\]
+The pair term in the log density is $\beta J_{x-y}\phi_x\phi_y$
+per unordered pair, initially with $\beta=1$. The free state is the
+zero-field free-boundary limit. The plus state is the limit after
+taking infinite volume at positive field and then decreasing the
+field to zero, as in \cite[(1.8)]{GPPS}. Spontaneous magnetization
+is its one-point mean. Susceptibility here is the sum of the free
+two-point functions at zero field.
+
+For these limits first and second moments pass to the limit. In a
+free finite volume take a site maximizing the fourth moment $M$.
+Integration by parts against its spin, for external field bounded
+by $h$, followed by H\"older gives
+\[
+ 4g M\le1+(2|A_g|+\beta D_0)M^{1/2}+\beta hM^{1/4}.
+\]
+This bounds $M$ independently of the volume, also as $h\downarrow0$.
+
+Apply Gunaratnam, Panagiotis, Panis and Severo
+\cite[Theorem 1.2]{GPPS}. The underlying nearest-neighbor graph is
+connected and vertex transitive under translations, with ball growth
+of degree three. The coupling is ferromagnetic, translation invariant
+and irreducible since $J_z>0$ off zero. Its decay proves C4 with
+excess exponent $2s$ in graph distance. These verify C1--C4 even
+though the pair interaction has infinite range. The one-site parameters
+satisfy $g>0$, $A_g\in\R$. The theorem gives that all translation
+invariant tempered Gibbs laws are mixtures of the plus and minus
+states. The free state and $\pi$ are both symmetric, hence coincide
+by averaging with their sign reversals. Free two-point functions are
+nonnegative by expanding the ferromagnetic weights in a positive
+power series and integrating the even single-site law, with absolute
+integrability by quartic decay.
+
+A positive lower limit of the free two-point function at infinity
+would make the left side of \eqref{variance} at least $c\Lambda^6$,
+by taking two separated subregions where $f$ is positive. Its lower
+limit is therefore zero. The second assertion of
+\cite[Theorem 1.2, (1.10)--(1.11)]{GPPS} now gives uniqueness among
+\emph{all} tempered states. In particular the magnetization vanishes.
+Finite susceptibility would bound the variance by $C_f\Lambda^3$
+by summing first over the second site. This too contradicts
+\eqref{variance}.
+
+\paragraph{Varying mass at fixed quartic coupling.}
+Theorem 1(i)--(ii) of Aizenman, Barsky and Fern\'andez \cite{ABF}
+applies to the fixed Griffiths--Simon single-site law above. It
+explicitly includes $\phi^4$ and assumes summable translation-invariant
+ferromagnetic pair couplings on $\Z^d$. Its Hamiltonian (1.1) counts
+ordered pairs with a half, the same normalization used here.
+Below $\beta_c$ susceptibility is finite and above $\beta_c$
+spontaneous magnetization is positive. The two conclusions at the
+tuned point force $\beta_c=1$ for each pair $(g,A_g)$.
+
+Fix $g$ and start with the critical single-site parameters $(g',A_{g'})$
+for nearby $g'$. Change the inverse temperature to
+$\beta=\sqrt{g'/g}$ and multiply the old spin by $\sqrt\beta$.
+The new pair coefficient is one, the quartic coefficient is $g$
+and the quadratic coefficient is $A_{g'}\sqrt{g/g'}$. The change
+of amplitude preserves the two phase criteria. Since $D_0$ is
+bounded away from zero and $v$ bounded uniformly in the given
+range of $s$, Lemma~\ref{movingl} gives $A_{g'}\ge D_0/4$ and a
+uniform local Lipschitz bound for $A_{g'}$. Almost everywhere
+the derivative of $A_{g'}/\sqrt{g'}$ is at most
+$(C_L g'-D_0/8)(g')^{-3/2}$, strictly negative on decreasing
+$g_0$. Local absolute continuity gives strict decrease. Thus a
+whole interval just above the tuned mass has finite susceptibility,
+and one just below has positive magnetization. For all further
+masses use monotonicity in the quadratic coefficient. In finite
+volume the derivative in its negative is a sum of truncated
+correlations with the squares, nonnegative for the spin at positive
+field and for zero-field pairs by \cite[Propositions 3.18 and
+3.20(iii)]{GPPS}. Pass to the limits using the fourth-moment bound,
+and sum nonnegative terms for susceptibility.
+
+The constants used here can be fixed in the order of
+Section~\ref{closing}. Include $B^{(4)}$, the interpolation stencil,
+both smooth shells and $\rho_*$ in the initial uniform bounds.
+Require $L/16+40<L$ and the linear remainder margin before choosing
+$g_0$. Then choose $g_0$ and finally the upper threshold for $\eps$,
+including the overlapping windows, the terminal denominator and
+the comparison with one fixed test in \eqref{detect}. No choice
+depends on an observation scale or a polynomial degree. This
+completes the proof of Theorem~\ref{lattice}.
+
+\section{Open questions}
+It remains to construct composite fields with their anomalous dimensions
+and to prove an operator product expansion. Other questions are whether
+the Ising single-site law gives the same limit, whether the threshold
+in P can be chosen uniformly over smoothing functions, and how far the
+construction extends beyond small $\eps$. The crossover to short-range
+models raises the question of how a local stress tensor can appear.
+
+
+\appendix
+\section{Inputs from the continuum construction}\label{inputs}
+
+We state the results used from the 52-page paper \cite{P}, with
+its numbering prefixed by P. Only the parts used here are listed.
+The conventions below apply also where the body of this paper changes
+an input and proves the corresponding estimate. We use angular
+frequencies in place of $2\pi$ times the frequencies of P.
+
+\subsection{Continuum law and reference integrals}\label{refinput}
+
+\paragraph{P, Theorem 1.1, (1.1)--(1.2), pp.\ 2--3.}
+For real radial $\rho,\chi\in C_c^\infty(\R^3)$, $\int\rho=1$,
+$\chi\ge0$, $\chi=1$ near zero, let $C^\rho_a=C_\infty*\rho_a*\rho_a$
+where $\rho_a(x)=a^{-3}\rho(x/a)$. Tilt the Gaussian law of this
+covariance by the normalized weight
+\[
+ \exp\left\{-\int\chi(x/B)
+ \left(a^{-\eps}g\wk{\vp^4}_{C^\rho_a}
+       +a^{-\dt}\mu\wk{\vp^2}_{C^\rho_a}\right)\dd x\right\}.
+\]
+For each $\rho$ and sufficiently small positive $\eps$ depending on it,
+there is an open quartic interval and a tuned mass as a function of
+the quartic such that the limits $B\to\infty$ then $a\downarrow0$
+exist weakly in $\cS'$ through real scales. The latter law $\nu_\eps$
+is common to all these choices. It is non-Gaussian, invariant under
+Euclidean motions and all positive dilations with field dimension
+$\Delta$, has every real Schwartz exponential moment and is determined
+by its moments. Its moment densities are locally integrable,
+continuous at distinct points and satisfy for $n\ge2$
+\begin{equation}\label{nearest}
+ |S_n(x_1,\ldots,x_n)|\le C_n\prod_i\left(\min_{j\ne i}|x_i-x_j|\right)^{-\Delta}.
+\end{equation}
+For M\"obius $a$ and distinct finite arguments with finite images,
+\begin{equation}\label{mob}
+ S_n(x_1,\ldots,x_n)=\prod_i\lambda_a(x_i)^\Delta\,
+                   S_n(ax_1,\ldots,ax_n).
+\end{equation}
+
+\paragraph{P, Sections 2 and 4, Proposition 4.1, (4.1)--(4.3).}
+Fix a nonnegative radial nonzero $C_c^\infty$ bump $G$ of radius
+at most $1/4$, normalized so $u=G*G$ gives $P_{0,\infty}=C_\infty$.
+Use $C=P_{0,1}$ and $\Gamma=P_{1/L,1}$. In bare units use
+$P_{L^{-N-m},1}$ periodized on side $q'L^{N+m}$, Wick order at $C$,
+and use the tuned couplings of P, Lemma 2.1 below. Integrate $N+m$
+steps, evaluating at zero remaining field, and take $q'\to\infty$.
+For real compact smooth $f$ the Laplace transforms at $L^N$ are
+bounded uniformly in $N,m,q'$ once $q'L^m\ge C(f,L)$, and the volume
+limit exists. As $N,m\to\infty$ in either order or jointly it gives a
+common functional $\St_\infty(f)$ independent of the tuned quartic,
+uniformly on compact families of smooth tests of common compact support.
+The Gaussian factor is $\exp((f,P_{L^{-m},L^N}f)/2)$. The other factor
+is determined up to a vanishing tail by the scalar coefficients
+described in Appendix~\ref{markinput}. At any fixed number of steps
+these have limits given by the reference fixed point and shift
+$P_{1,\infty}*f$. P, Theorem 8.4 and the proof of P, Theorem 1.1
+identify $\St_\infty(f)=\E_{\nu_\eps}e^{\vp(f)}$ for the fixed
+reference implementation. Their smooth-cutoff conditions are given
+in Appendix~\ref{compareinput}.
+
+\subsection{Fields, coordinates and hypotheses}\label{localinput}
+
+\paragraph{P, Section 2, (2.1)--(2.3).}
+A block is a closed unit cube centered at an integer point.
+A polymer $X$ is a nonempty connected union of blocks, including
+contact at edges or vertices. Its size $|X|$ counts blocks and it is
+small if $|X|\le8$. The cover $[X]$ consists of the aligned $L$-blocks
+containing its blocks, divided by $L$, with $L$ odd. Write
+$\vp_-(x)=L^{-\Delta}\vp(x/L)$. Fields are in $W^{6,2}$ on each
+block with matching continuous traces through order two on all
+intersections. Use the direct sum Sobolev norm on this closed subspace.
+Let $p_X$ be the maximum of the suprema of the derivatives of orders
+zero to two. The multilinear norm $\sharp$ takes the supremum over directions
+with $p_X\le1$. We call the list of field derivatives through the chosen
+order, including the value, the jet. For $n=9,10$ put
+\begin{align*}
+ G_\kappa(X,\vp)&=\exp\left(\kappa\sum_{1\le|\alpha|\le6}
+                  \int_X|\partial^\alpha\vp|^2\right),&
+ A_p(X)&=2^{p|X|}L^{5|X|},\quad A=A_0,\\
+ |K(X,\vp)|_h&=\sum_{j=0}^n\frac{h^j}{j!}\|D^j K(X,\vp)\|_\sharp,&
+ \|K(X)\|_h&=\sup_\vp |K(X,\vp)|_h/G_\kappa(X,\vp).
+\end{align*}
+The derivatives are continuous Fr\'echet derivatives, continuous also
+in $\sharp$. The star seminorm is $|K(X,0)|_{\HS}$,
+$\HS=L^{\dt/2}$. An additional $A_p$ subscript sums over polymers
+containing a fixed block with this weight and takes the supremum
+over the block. These activity spaces with the two norms together
+are complete.
+
+For a block region $D$ write
+\[
+ V(D)=\int_D(g\wk{\vp^4}_{C}+\mu\wk{\vp^2}_{C}),\qquad
+ \cZ(D)=\sum_{\{X_i\}\subset D}
+         e^{-V(D\setminus\cup X_i)}\prod_i K(X_i),\qquad
+ K=e^{-V}Q+R .
+\]
+The family is unordered, pairwise disjoint as closed sets, possibly
+empty. A hole excludes all polymers meeting it. Unoccupied blocks
+merely touching a hole still carry the potential. For an ordered
+point pair define its support by the union of its two blocks, using
+half-open conventions for integrals. Let $\wt X$ denote the pairs
+with support $X$. On one or two touching blocks,
+\begin{align}
+ Q(X)=g^2\int_{\wt X}\big(&8w_1\wk{\vp_x^3\vp_y^3}_C
+      -18w_2\wk{(\vp_x^2-\vp_y^2)^2}_C\nonumber\\[-2pt]
+      &-24w_3\wk{(\vp_x-\vp_y)^2}_C\big)\dd x\dd y .\label{qdef}
+\end{align}
+It is zero otherwise. Here $w_j=w_j(x-y)$ and Wick ordering is
+joint, including contractions between the two points. Kernels are
+supported in the unit ball and even in each coordinate, with norm
+$\|\ww\|=\max_j\on{ess\,sup}_x |x|^{(6j+1)/4}|w_j(x)|$.
+The even activity $R$ is invariant under integer translations and
+coordinate reflections.
+
+Suppose $C=\Gamma+L^{-2\Delta}C^+(\cdot/L)$ and put
+$\cR H(\vp)=\E_\Gamma H(\zeta+\vp_-)$. A tilde uses covariance
+$C-\Gamma$, so $\wt V_L(D,\vp)=\wt V(LD,\vp_-)$ has covariance
+$C^+$ and couplings $g_L=L^{\eps} g,\mu_L=L^{\dt}\mu$. Define
+\[
+ v_j(x)=(L^{2\Delta}C(Lx))^j-C^+(x)^j,\quad
+ w_{j,L}(x)=L^{2j\Delta}w_j(Lx),\quad
+ a_2=36\int v_2,\quad a_3=48\int v_3 .
+\]
+The exact step, with local coefficients specified below, is
+\begin{align}
+ g'&=g_L-a_2g_L^2-\alpha_4,& \ww'&=\vv+\ww_L,\nonumber\\
+ \mu'&=\mu_L-a_3g_L^2-\alpha_2-6C^+(0)\alpha_4,&
+ R'&=K'-e^{-V'}Q'.\label{flow}
+\end{align}
+Here $\vv=(v_1,v_2,v_3)$. For the autonomous reference shells,
+\begin{equation}\label{centerformula}
+ a_2=72\frac{1-L^{-\eps}}{\eps}\int u C,\qquad
+ \bg=\frac{L^{\eps}-1}{L^{2\eps}a_2},\qquad b_-\eps\le\bg\le b_+\eps .
+\end{equation}
+The last constants are uniform for $\eps\log L\le\log 2$
+and small $\eps$. With $\delta=\eta=1/64$, $d_R=11/4-\eta$,
+$h=c\bg^{-1/4}$ and $c_w=8K_v$, use the box norm of
+$z=(g-\bg,\mu,R,\ww)$,
+\begin{equation}\label{box}
+ \|z\|=\max\left\{\frac{|g-\bg|}{\eps^{3/2}},
+ \frac{|\mu|}{\eps^{2-\delta}},
+ \frac{\max(|R|_{*,A},\eps^2\|R\|_{h,A})}{\eps^{d_R}},
+ \frac{\|\ww\|}{c_w}\right\}.
+\end{equation}
+A quarter box means $\|z\|\le1/4$. Subscripts $u,s$ on a distance
+denote its mass coordinate and the maximum of the other coordinates.
+
+\paragraph{P, Appendix A, (A.1), and Section 11.}
+The local estimates assume a smooth positive definite $\Gamma$
+even in each coordinate, zero for $|x|\ge L$, with
+\begin{align*}
+ \sum_{1\le|\alpha|,|\beta|\le6}\|\partial^{\alpha+\beta}\Gamma\|_1
+ +\sum_{1\le|\alpha|\le6}|\partial^{2\alpha}\Gamma(0)|&\le K_1,\\
+ \|\Gamma\|_1\le K_1 L^{\dt},\qquad \Gamma(0)&\le K_1,\\
+ |L^{2\Delta}\Gamma(Lx)|&\le K_1|x|^{-2\Delta}\ind_{|x|<1}.
+\end{align*}
+The coordinate-even Wick kernels have derivatives through order two
+bounded by $K_1$ on the unit ball. For $b=\bg$ with $0<b\le A_*\eps$,
+P uses the complex domain
+\begin{equation}\label{domain}
+ \begin{gathered}
+ |g-b|\le b/2,\qquad |\mu|\le A_* b^{2-\delta},\qquad
+ \|\ww\|\le A_*,\\
+ \|R\|_{h,A}\le A_* b^{3/4-\eta},\qquad |R|_{*,A}\le A_* b^{11/4-\eta}.
+ \end{gathered}
+\end{equation}
+Choose $A_*$ large enough for the unit box, then small $\kappa$,
+$\kappa'\le\kappa$ and $c$ in this order. For the finite list of
+weights choose sufficiently large odd $L$ (including $L\ge65537$
+in P) and then small $\eps$, $L^{\eps}\le2$. Allow $10\kappa$ for
+Gaussian estimates and $\kappa/2$ for pointwise estimates. The
+kernel bound $K_v$ depends only on $K_1$. The constants $K_0$ in
+the gains are available before $L$ is chosen.
+
+\subsection{The regulator and the potential}\label{reginput}
+
+\paragraph{P, Estimate A.1.}
+On each finite block set let $\alpha=\kappa' L^{-\dt}$,
+$\wt G(\zeta)=G_\kappa(\zeta)e^{\alpha\|\zeta\|_2^2}$ and
+$\wh G(\zeta,v)=G_\kappa(\zeta+v)G_\kappa(v)\wt G(\zeta)$.
+For a two-field function the joint norm takes the $h$ derivative
+sum in $v$, divides by $\wh G$ and takes both suprema. The fluctuation
+norm takes the $\HS$ sum at $v=0$, divides by $\wt G$ and takes
+the fluctuation supremum. On $X$ we have
+\begin{align*}
+ \E G_\kappa(\zeta+v)&\le2^{|X|}G_{2\kappa}(v),&
+ \E\wt G(\zeta)&\le2^{|X|},\\
+ \E\wh G(\zeta,v)&\le2^{|X|}G_{3\kappa}(v),&
+ G_{3\kappa}(X,\vp_-)&\le G_\kappa([X],\vp).
+\end{align*}
+For $j\le n$, $p_X(\zeta)^j\le K_0\alpha^{-j/2}\wt G(X,\zeta)$.
+For small connected $Z$, $Y\subset Z$ leaving volume at least $1/2$
+and $\gamma>0$,
+\[
+ (p_Z(\vp)+h)^j\le K_0(\gamma,j)b^{-j/4}
+ e^{\gamma b\int_{Z\setminus Y}\vp^4}G_\kappa(Z,\vp).
+\]
+
+\paragraph{P, Estimate A.2 and (A.2).}
+For a measurable part $Y$ of a block region, counting blocks of
+positive intersection volume,
+\[
+ |e^{-V(Y,v)}|_h\le2^{|Y|}e^{-b\int_Y v^4/4},\qquad
+ |e^{-V(Y,v)}|_{\HS}\le2^{|Y|}.
+\]
+These bounds include $\wt V,\wt V_L$ and the corresponding fractional
+decay for the split $(t,t^2),(1-t,1-t^2)$ of quartic and mass terms.
+On a block $B$ split $V(\zeta+v)-\wt V(v)=p_g+p_\mu$ by coupling.
+For $p(t)=tp_g+t^2p_\mu$ define
+\begin{align}
+ r_1&=\tfrac12\int_0^1(1-t)^2 e^{-\wt V-p(t)}
+                 \big(-p'(t)^3+6p'(t)p_\mu\big)\dd t,\nonumber\\
+ P_B(\lambda)&=e^{-\wt V}
+       (-\lambda p_g-\lambda^2p_\mu+\lambda^2p_g^2/2)+\lambda^3r_1 .
+ \label{pfactor}
+\end{align}
+At one this is the block exponential difference. The joint and
+fluctuation bounds are $C_L B_h(|\lambda|)$ and $C_L B_*(|\lambda|)$
+with the polynomials displayed in Lemma~\ref{rough}'s proof and
+$b$ in place of $\bg$. In particular the costs at one are
+$C_L b^{1/4},C_L b$.
+
+\subsection{Quadratic and Taylor estimates}\label{qinput}
+
+\paragraph{P, Estimate A.3.}
+We have $\|\vv\|\le K_v$, $\|\ww_L\|\le L^{-1/4}\|\ww\|$.
+For any fixed $p$, $Qe^{-V}$ costs $C_L b^{1/2}$ in the $h,A_p$
+norm and $C_L b^2$ at zero with $A_p$. The joint and fluctuation
+versions at $\zeta+v$ have these same costs with either exponential
+$e^{-V(\zeta+v)}$ or $e^{-\wt V(v)}$. With their difference the
+costs are $C_L b^{3/4},C_L b^3$.
+
+\paragraph{P, Estimate A.4.}
+For $m_X=|K(X)|_*+(\HS/h)^n\|K(X)\|_h$,
+$K^\sharp(v)=\E K(\zeta+v)$, we have
+\begin{equation}\label{taylor}
+ |K(X,\zeta)|_{\HS}\le K_0\wt G(X,\zeta)m_X,\qquad
+ |K^\sharp(X)|_*\le K_0 2^{|X|}m_X.
+\end{equation}
+For $Z,Y,\gamma$ as in A.1 and $h'\ge h$,
+\[
+ |K(\vp)|_h\le K_0(\gamma)e^{\gamma b\int_{Z\setminus Y}\vp^4}
+ G_\kappa(Z,\vp)
+ \left(|K(0)|_h+(h/h')^n\sup_\psi
+                  \frac{|K(\psi)|_{h'}}{G_\kappa(Y,\psi)}\right).
+\]
+
+
+\subsection{Connected sums and extraction}\label{sumsinput}
+
+\paragraph{P, Estimate A.5.}
+For fixed $p,q'\ge0$, $A_{q'}([X])\le C_{p,q'}A_{-p}(X)$ with
+an additional factor $L^{-4}$ if $|X|>8$. The proof selects
+pairwise nontouching coarse blocks when $|[X]|>8$ and counts the
+fine blocks needed to leave their $L/3$ neighborhoods. For a symmetric
+adjacency relation and nonnegative weights with
+$\sum_{E'\sim E}w(E')e^{|E'|}\le\tau|E|$, $\tau\le1$, the sum of
+products of the weights over collections connected to a fixed root
+$X$ is at most $e^{\tau|X|}$.
+
+\paragraph{P, Estimate A.6, (A.3).}
+Take disjoint polymers $X_i$ and distinct blocks $B_j$ outside them,
+with nonempty union $U$ of all factors and connected $[U]=Z$.
+The integrated activity is
+\[
+ S(Z)=\sum_{[U]=Z}e^{-\wt V_L(Z\setminus L^{-1}U)}
+ \E_\Gamma\left[\prod_i K(X_i,\zeta+\vp_-)
+               \prod_j P_{B_j}(1;\zeta,\vp_-)\right].
+\]
+The density has now background $\wt V_L$ and activity $S$.
+For arbitrary double activities in this sum, let $s_0$ be the
+$A$-weighted joint norm of the polymer factor plus the supremum
+of the block joint norms. For $s_0\le c_L$,
+$\|S\|_{h,A_p}\le C_L s_0$ for each fixed $p$. The star bound takes
+fluctuation norms on the right with finite individual joint norms
+and measurable fluctuations. In the proof the expectation costs at
+most $2^{|U|}G_\kappa(Z,\vp)$ times the product of input bounds
+at radius $h$, and $2^{|U|}$ times that product at zero. The remaining
+estimate is the rooted sum of A.5 with adjacency of covers. A fixed
+per-block cost on block factors can be included in their bounds.
+
+\paragraph{P, Estimate A.7, (A.4).}
+For small $W$ let $F(W)=\sum_{B\subset W}F(W,B)$ with each term
+depending on its block. Write $F=F_0+F_1$ with scalar $F_0$,
+$V_F(B)=\sum_{W\ni B}F(W,B)$, and $F(W,D)$ for restriction of the sum
+to blocks in $D$. Let $J^+(X)$ sum products of $e^{F(W)}-1$
+over nonempty collections of distinct, possibly overlapping small
+sets of connected union $X$. Set $V=\wt V_L$ in this paragraph,
+$\wt K=S-e^{-V}J^+$ and $V''=V-V_F$. Then
+\[
+ \cE(S,F)(D)=e^{-V_{F_0}(D)}
+ \sum e^{-V''(D\setminus Y)}
+ \prod_i\wt K(Y_i)\prod_j(e^{-F(W_j,W_j\setminus Y)}-1).
+\]
+Here $Y$ is the union of a nonempty disjoint family $Y_i$,
+the distinct $W_j$ meet $Y$ and contain a block outside $Y$, and
+the entire union is $D$. This gives the new activity $K'$ with
+potential $V-V_{F_1}$ and overall factor $e^{V_{F_0}(\T')}$ on
+the new torus $\T'$. Suppose $R_e\ge R_L>2$, $|V_{F_0}(B)|\le\log2$,
+and for all $|z_W|\le2R_e$,
+\[
+ \left\|\exp\left(-V(B)-\sum_{W\ni B}z_W F(W,B)\right)\right\|_h
+ \le4 .
+\]
+If $\|S\|_{h,A_{p+4}}\le c_0$, then
+$\|\cE(S,F)\|_{h,A_p}\le K_0(\|S\|_{h,A_{p+4}}+C_L/R_e)$.
+The corresponding star assertion uses stability and smallness
+in that norm throughout.
+
+\subsection{Local coefficients, remainder and contraction}\label{stepinput}
+
+\paragraph{P, (A.5)--(A.6), pp.\ 48--49.}
+The two-vertex coefficients are $\tfrac12 j!\binom4j^2$,
+$j=1,2,3,4$. Joint Wick ordering and the difference-of-squares
+identity separate \eqref{qdef} and
+\begin{equation}\label{fq}
+ F_Q(X,B)=g_L^2\int_{\wt X,\,x\in B}
+       (36v_2\wk{\vp_x^4}_{C^+}+48v_3\wk{\vp_x^2}_{C^+}
+             +12v_4)\dd x\dd y .
+\end{equation}
+Here $v_j$ is evaluated at $x-y$. One has
+$|v_j(x)|\le K_0\min(|x|^{-1},L)^{2j\Delta}\ind_{|x|<1}$,
+$|a_2|\le K_0\log L$, $|a_3|\le K_0 L^{3/2}$ and
+$\int|v_4|\le K_0 L^{3-2\eps}$.
+
+For small $X$ use
+$\wt F_R(X)=\int_X(r_4\vp^4+r_2\vp^2+\sum_j r_{\nabla,j}
+\vp\partial_j\vp+r_0)$. Match $R^\sharp e^{\wt V}$ at zero in
+value, second derivatives on $(1,1),(1,x_j)$ and fourth derivative
+on four constants. Denote its constant-direction ingredients by
+$R_l=D^lR^\sharp(0;1,\ldots,1)$, $V_l=D^l\wt V(0;1,\ldots,1)$.
+With $D_X=e^{V_0}/|X|$ and $\bar x_j=|X|^{-1}\int_X x_j\dd x$,
+\begin{align}
+ r_0&=D_X R_0,\qquad r_2=\tfrac12 D_X(R_2+R_0V_2),\nonumber\\
+ r_4&=\tfrac1{24}D_X(R_4+6R_2V_2+R_0V_4+3R_0V_2^2),\nonumber\\
+ r_{\nabla,j}&=D_X D^2 R^\sharp(X,0;1,x_j-\bar x_j).
+ \label{probes}
+\end{align}
+At either radius $h_0=h,\HS$ the absolute coefficient times $h_0$
+to its field degree is at most $K_0|R^\sharp(X,0)|_{h_0}$.
+Sum the rescaled terms on $X\cap LB$ over small $X$ with $[X]=Z$
+to get $F_R(Z,B)$. The mixed terms cancel on summation at a block.
+For $j=2,4$, $\alpha_j=L^{3-j\Delta}\sum_{X\ni\Qb_0,\ |X|\le8}r_j(X)$,
+with $|\alpha_4|\le K_0 L^{-8}b^{d_R}$ and
+$|\alpha_2|\le K_0 L^{-5}b^{d_R}$. In $F=F_Q+F_R$ take the scalar
+after conversion to $C^+$ Wick powers. Then
+$|V_{F_0}(B)|\le C_L b^2$.
+
+\paragraph{P, Estimate A.8 and (A.7).}
+The step \eqref{flow} is exact with $K'=\cE(S,F)$ and the stated
+scalar. It preserves the symmetries and reality. Every output
+derivative evaluated on fixed arguments is holomorphic along complex
+lines in the interior of \eqref{domain}. With $n_h=\|R\|_{h,A}$,
+$n_*=|R|_{*,A}$,
+\begin{align}
+ \|R'\|_{h,A}&\le K_0L^{-(1-\eps)/2}n_h+C_L b^{3/4},\nonumber\\
+ |R'|_{*,A}&\le K_0L^{-(1-\eps)/2}(n_*+C_L b^{9/4} n_h)
+                                      +C_L b^{11/4}.\label{rest}
+\end{align}
+The linear terms come from the rescaled $R^\sharp-\wt F_R e^{-\wt V}$
+on small sets and $R^\sharp$ on large sets, with the uncovered tilde
+weight. For the nonlinear part the interpolation accompanying
+\eqref{pfactor} is
+\[
+ K(\lambda)=\lambda^2 e^{-\wt V}Q+
+       \lambda^3((e^{-V}-e^{-\wt V})Q+R),\qquad
+ F(\lambda)=\lambda^2 F_Q+\lambda^3 F_R .
+\]
+Until integration $V,Q,R$ use $\zeta+v$ and $\wt V$ uses $v$.
+At one, stability holds for radii $c_L b^{-1},c_L b^{-2}$ in the
+respective norms. The extracted activity starts at degree two,
+$e^{-\wt V_L}Q(\ww',g_L)$. The difference of its cubic coefficient
+from the one at $R=0$ is the linear term above. The two contour
+bounds are tabulated in Section~\ref{moving}. Replacing the second
+coefficient by $e^{-V'}Q(\ww',g')$ costs $C_L b^{3/2},C_L b^3$.
+The potential change costs $C_L b^2h^4$ against retained quartic
+decay and the change in $g_L^2$ costs $C_L b^3$ before a polynomial
+loss at most $C_L b^{-3/2}$.
+
+\paragraph{P, Estimate A.9 and Lemma 2.1.}
+For the reference map on the complex unit box,
+\begin{align*}
+ g'-\bg&=(2-L^{\eps})(g-\bg)+\xi,\qquad |\xi|\le K_0\eps^{d_R},\\
+ \mu'&=L^{\dt}\mu+\rho_{\rm m},\qquad |\rho_{\rm m}|\le C_L\eps^2 .
+\end{align*}
+The scaled remainder is at most $L^{-1/4}$ and $\|\ww'\|\le c_w/4$.
+On the quarter box the Lipschitz constants of $\xi,\rho_{\rm m}$
+and the scaled remainder, in input box distance, are bounded by
+$4K_0\eps^{d_R}, K_0L^{3/2}\eps^{5/2},4L^{-1/4}$.
+The nonmass distance after the step is at most $1-\eps$ times the
+full distance. A dominant mass distance expands by at least
+$L^{\dt}-K_0L^{3/2}\eps^{1/2+\delta}$. For
+$|g-\bg|\le\eps^{3/2}/32$, $R=\ww=0$, exactly one initial mass
+keeps the orbit in the quarter box. There $|\mu_k|\le C_L\eps^2$.
+Any two orbits staying in it approach each other at rate
+$(1-\eps)^k$ and converge to a common fixed point.
+
+\subsection{One mark and a source}\label{markinput}
+
+\paragraph{P, (3.1), Lemmas 3.1 and 3.3, pp.\ 7--11.}
+Use a quarter-box background, a connected region $B$ and a mark
+$k$ on polymers containing $B$. Put
+\[
+ \cF[k]=\sum_{X\supset B}k(X)\cZ(\T\setminus X),\qquad
+ N_{h,p}(k)=\sum_X A_p(X)\|k(X)\|_h,\qquad N_h=N_{h,0}.
+\]
+The unit $U_B$ collects all polymers meeting $B$, with uncovered
+potential on the remainder of $B$, on their union with $B$.
+Thus $\cF[U_B]=\cZ$. On small $B$ it differs from
+$e^{-V(B)}\ind_{X=B}$ by at most $C_L\eps^{1/2}$ in $N_h$
+and $C_L\eps^2$ in the corresponding star norm. A fixed larger
+region allows constants depending on its size.
+
+Integration divided by the scalar factor takes $\cF[k]$ exactly to
+$\cF'[\cL k]$ at $[B]$. In A.6 distinguish the polymer carrying $k$.
+For its integrated component $Z$ keep the entire component through
+extraction as a hole, summing all attachments to it as in A.7.
+More explicitly, for final support $D$ multiply its integrated value
+by $e^{-V_{F_0}(D)}$ and sum the A.7 factors over ordinary $Y_i$
+avoiding $Z$ (possibly none), with crossing sets meeting $Y\cup Z$.
+The uncovered region is now $D\setminus(Y\cup Z)$ and the union
+including $Z$ is $D$. Let $\cL^0$ use only the marked polymer,
+the tilde weight on its uncovered cover, and no vacuum correction.
+For fixed $0\le p\le10$,
+\[
+ N_{h,p}(\cL^0 k)\le K_0N_h(k),\qquad
+ N_{h,p}((\cL-\cL^0)k)\le C_L\eps^{1/4}N_h(k).
+\]
+The input can use $G_{2\kappa}$. The proof allows one spare negative
+input weight, by the cover estimate with a larger fixed index.
+For a source $j$ in $B$,
+\[
+ \cR(e^{\vp(j)}\cF[k])=
+ e^{(j,\Gamma j)/2+V_{F_0}(\T')}e^{\vp(j')}\cF'[\cL_j k],
+ \qquad j'(x)=L^{3-\Delta}j(Lx).
+\]
+Insert $e^{\zeta(j)-(j,\Gamma j)/2}$ in the marked expectation.
+The cost of $\cL_j-\cL$ in $N_h$ is at most
+$C_{L,M}\|j\|_1$ in operator norm for $\|j\|_1\le M$.
+
+For $[B]$ small and each small $X\supset B$, match
+$k^\sharp(X,\vp)e^{\wt V(X,\vp)}$ by $\mathfrak p_X$ at zero in
+the directions dual to the following monomials. In the second row
+these are value, $(1,1),(1,x_j)$ and four constants.
+\begin{equation}\label{gains}
+\begin{array}{lll}
+ \text{mark}&\text{monomials}&\text{gain exponent }\gamma\\ \hline
+ \text{arbitrary}&1&\Delta\\
+ B=\Qb_0,\ \text{field-even}&1,\ \vp(0)^2,\
+ \vp(0)\partial_j\vp(0),\ \vp(0)^4&2\Delta+2
+\end{array}
+\end{equation}
+Subtracting the sum of
+$\mathfrak p_X(\vp_-)e^{-\wt V_L([X])}\ind_{[X]}$
+from $\cL^0 k$ leaves $N_h$ norm at most $K_0L^{-\gamma}N_h(k)$.
+For a constant term change to the new potential and then to the
+unit. The two relative costs are $C_L\eps$ and $C_L\eps^{1/2}$.
+The scalar removed is bounded by $C_LN_h(k)$. For sufficiently large
+$L$ then small $\eps$ the remaining full mark has norm at most
+$L^{-\Delta+\et}N_h(k)$. These estimates use no more than nine
+derivatives for the Taylor gain. The product and integration bounds
+also hold through order ten, with the same truncation of Leibniz's
+formula at that order.
+
+\paragraph{P, Lemma 3.2, (3.2), and Proposition 4.1.}
+For disjoint marks the normalized image separates into disjoint
+one-mark images and a joint mark $k_{12}$. The estimate is
+\[
+ N_{h,p}(k_{12})\le C_L2^{-\dist([B_1],[B_2])/2}N_h(k_1)N_h(k_2).
+\]
+The disjoint term vanishes when the new regions meet. Removing
+a unit in the presence of another mark subtracts the part of
+that mark whose polymer meets the unit region. Its loss from
+$A$ to $A_{-1}$ is restored at the next step. These statements
+extend to any fixed number of marks with constants depending on
+their number. In the reference model the first $N$ steps acting
+on $e^{\vp(j)}H$ with $j(y)=\Lambda^{\Delta-3}f(y/\Lambda)$ give
+\[
+ e^{(j,P_{L^{-N},1}j)/2+\vp(f)}
+      (\cR^N H)(\vp+H_N),\qquad H_N=P_{1,L^N}*f .
+\]
+This is P, (4.1). The constant removal and marked difference estimates
+give \eqref{iter} and \eqref{tail}, P, (4.2)--(4.3).
+Truncating the first $i$ steps to diameter $R_0$ costs
+$C_i2^{-R_0/2}$ by the spare weights in the proof of P, Proposition 4.1.
+For the shifted initial sum take the error in $A_{-1}$ and restore
+the weight after the first step.
+
+
+\subsection{Interior labels and exterior response}\label{pointinput}
+
+\paragraph{P, Lemma 7.1 and proof of Proposition 7.2, (7.1).}
+Use the tuned smooth reference integrations of
+Appendix~\ref{refinput}, starting with zero activity, with any fixed
+finite number $n$ of point labels in bare coordinates $y_\alpha$.
+A singleton has a representative of $N_h$ norm at most
+$C_{L,\eps} L^{-k\Delta}$ at step $k$, uniformly in its position
+and the tiling. For $n\ge2$ put
+\[
+ k_\alpha=\log_L^+\min_{\beta\ne\alpha}|y_\alpha-y_\beta|,\quad
+ r_E=\log_L^+\diam\{y_\alpha:\alpha\in E\},\quad
+ e_\alpha(k)=L^{-\Delta\min(k,k_\alpha)},
+\]
+where $\log_L^+ r=\max(0,\log_L r)$ with value zero at zero.
+Expand the product of $1+t_\alpha\vp(y_\alpha)$ with commuting
+$t_\alpha^2=0$. After vacuum normalization the result is a scalar
+polynomial with constant coefficient one times a sum over partitions
+of subsets of the labels. Each part $E$ contributes one mark $k_E$
+covering its current blocks and the monomial $\prod_{\alpha\in E}t_\alpha$.
+The marked polymers in a term are disjoint and the empty partition
+gives the background. After removing constant projections on small
+regions and assigning the corrections of P, (3.2) to larger label
+sets, for $|E|\ge2$ one has
+\begin{equation}\label{labels}
+ N_h(k_E(k))\le C_{n,L,\eps}\prod_{\alpha\in E}e_\alpha(k)
+ \begin{cases}
+  2^{-c_{|E|}L^{r_E-k}},& k<r_E,\\
+  (1+k-r_E)^n L^{-(\Delta-\et)(k-r_E)},& k\ge r_E .
+ \end{cases}
+\end{equation}
+The $c_j$ are positive. The absolute sum of scalars removed for $E$
+is bounded by $C_{n,L,\eps}\prod_{\alpha\in E}L^{-\Delta k_\alpha}$.
+This last bound follows the display P, (7.1), and also controls the
+scalar polynomial by taking products on disjoint labels. In these
+statements $n$ counts labels independently of the derivative order.
+
+\paragraph{P, Lemma 5.2, (5.2).}
+For the same reference integrations put $H_N=P_{1,L^N}*f$ and
+let $v$ be a mark containing the block at $x$ at step $N$. The
+response $[f;v]_x$ is
+\[
+ \frac{\cR^m(e^{\vp(f)}\cF_N[v](\vp+H_N))(0)}
+      {\cR^m(e^{\vp(f)}\cZ_N(\vp+H_N))(0)}
+ -\frac{\cR^m\cF_N[v](0)}{\cR^m\cZ_N(0)}
+\]
+in the reference volume limit. For a field-even or field-odd mark
+let $\beta=2\Delta-2\et$ or $\Delta-2\et$, respectively. If its
+nonscalar representatives without source after $i$ further steps
+have $N_h$ norms bounded by $b_i$, using the constant and unit
+changes above, then for any $m$,
+\begin{equation}\label{response}
+ |[f;v]_x|\le C(f,L)\sum_{i=0}^m b_i(1+i)^2
+                   L^{-\beta i}2^{-|x|L^{-i-1}/8}.
+\end{equation}
+The tests are real, smooth and compactly supported. The constants
+can be bounded on compact finite-dimensional test families by
+the same bounds on shifts, source norms and initial supports.
+
+\paragraph{P, Lemma 7.4 and (7.2).}
+For comparison, the finite-scale expansion there assumes a flow in
+the box through the observation step, a remaining Gaussian covariance
+$\Pi$ of bounded range satisfying the local regulator bounds of A.1,
+and a smooth shift $H_f=P*f$ of common compact support, with $P$
+the full free covariance in observation units. For $0\le t\le2$ it
+gives the right side of \eqref{detect} with $P$ in place of
+$P_l^{\rm tor}$ and $d_l=C_l(0)-\Pi(0)$, uniformly in the depth for
+uniform bounds on the ranges and shifts.
+
+\subsection{Smooth changes of cutoff}\label{compareinput}
+
+We use the following statements restricted to smoothing radius at
+most $1/16$, so the initial length unit in P, Section 8 is one.
+\begin{itemize}[leftmargin=1.45em]
+\item P, Lemma 8.1. For a real radial smooth compact probability
+density $\rho$ in that ball the covariances of
+Section~\ref{first} satisfy all the smooth hypotheses in
+Appendix~\ref{localinput}, including at $k=0$. After the first
+step their differences from the reference covariances in every
+fixed derivative order on bounded sets are $O(L^{-2k})$.
+\item P, Lemma 8.2 and the proof of Theorem 8.4. On ten-derivative
+quarter-box inputs the difference between the step at $k\ge1$
+and the reference step in the nine-derivative norm is at most
+$C_{L,\eps,\rho}L^{-2k}$. The marked comparison holds for fixed
+supports and bounded smooth source families. The proof uses
+the above Wick differences through order two, evenness, the
+weighted $v_j$ differences, and a coupling with $p_B$ difference
+bounded by $C L^{-2k}$ times a neighboring $C^4$ fluctuation norm.
+Both endpoints have the increased regulator bound. One changed
+factor uses one extra derivative, and two spare weights pay for
+the number of choices and the summed Gaussian moment. This is
+the comparison used for parallel smoothing in Section~\ref{closing}.
+\item P, Proposition 8.3. In the window
+$|g-\bg|\le\eps^{3/2}/32$ and $R=\ww=0$ there is a unique bare
+mass keeping the smooth trajectory in the quarter box. Its
+successive masses are $O_L(\eps^2)$ and its distance to the
+reference trajectory tends to zero in nine derivatives.
+\item P, Theorem 8.4, (8.1), and the conclusion on p.\ 40.
+With this tuning use the infinite-volume law with covariance
+$(C_\infty-P_{0,1/\ell})*\rho*\rho$, Wick ordered at the full
+smoothed covariance. For $\Lambda\to\infty$, $\ell/\Lambda\to\infty$
+the rescaled field converges to the reference limit, including
+when $\ell\to\infty$ is taken first. This reference limit can be
+fixed independently of the smooth mollifier. It is the law of
+P, Theorem 1.1. We use one fixed admissible smooth implementation
+in its range of sufficiently large odd block sizes and sufficiently
+small $\eps$.
+\end{itemize}
+
+\section{Notation}\label{notation}
+\begin{center}
+\renewcommand{\arraystretch}{1.13}
+\begin{tabular}{@{}p{.27\linewidth}p{.68\linewidth}@{}}
+\toprule
+Symbol & Meaning\\ \midrule
+$s,\Delta,\dt$ & Kinetic power, field dimension and mass exponent
+$2s=3-2\Delta$\\
+$\phi_z,\vp,\nu_\eps$ & Lattice spin, continuum field and its critical law\\
+$\mathsf A,J_z,D_0,v$ & Lattice precision, pair coupling, diagonal precision
+and free lattice variance\\
+$g,\mu,\mu_{\lat}(g)$ & Quartic coefficient, Wick mass and critical lattice mass\\
+$\Lambda,X_\Lambda,\pi$ & Magnification, rescaled lattice distribution and tuned lattice law\\
+$A_g$ & Ordinary quadratic coefficient in the critical one-site law\\
+$\E_T,\E_T^{\lat}$ & Twisted continuum and lattice expectations on side $T$\\
+$b_\parallel,\rho$ & Plane smoothing density and associated measure in Section~\ref{possec}\\
+$M_B$ & One plus the maximum absolute first fluctuation on $B$\\
+$L,N,m,J,q$ & Block side, steps up to observation, further steps,
+total depth $N+m$ and final side\\
+$P_{a,b},C,\Gamma$ & Continuum covariance band, reference Wick and
+fluctuation kernels\\
+$C_k,\Gamma_k,w^{[k]}$ & Step-dependent Wick and fluctuation kernels,
+and continuum smoothing convolution\\
+$H,d,\sigma_d,\cI_d$ & $L^k$, mesh spacing $H^{-1}$, mesh volume and
+local interpolation in Section~\ref{latsec}\\
+$C_k^e,\wt\Gamma_k$ & Fourier extension for estimates and interpolated covariance for integration\\
+$B^{(4)},F$ & Four-dimensional bump and its radial Fourier transform\\
+$B_\ell,U_s,u_s$ & Lattice multiplier at length $\ell$, limiting
+multiplier and its inverse Fourier transform\\
+$X,[X],\Qb_0$ & Polymer, rescaled cover and central block\\
+$V,\cZ,K,Q,R$ & Potential, polymer sum, activity, two-vertex polynomial
+and remaining activity\\
+$\ww,\vv,a_2,a_3$ & Kernel triple, new kernel contribution and
+quartic and mass coefficients in \eqref{flow}\\
+$h,\HS,G_\kappa,A_p$ & Two field derivative radii, regulator and
+polymer weight\\
+$\bg,b_*,b_k,e_k$ & Reference centers for $u,u_s$, moving center and
+box parameter of \eqref{sequence}\\
+$\cF[k],\cL,N_h$ & Functional with one mark, its propagation and
+its norm\\
+$U,\quo,I,\cH$ & Euclidean conformal action, quotient map, sphere
+inversion and radial space\\
+$\cub,\Pi,\Pi_f,\Pi_x$ & Proper cubic rotations, their average and the two parity projections\\
+$D,\Omega,\proj_{\rm a}$ & Dilation generator, vacuum and the projection
+in the second bound of \eqref{gaps}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{thebibliography}{99}
+\bibitem{Abd} A. Abdesselam.
+Towards three-dimensional conformal probability.
+\emph{p-Adic Numbers Ultrametric Anal. Appl.} \textbf{10} (2018), 233--252.
+\arx{1511.03180v3}.
+
+\bibitem{ABF} M. Aizenman, D. J. Barsky and R. Fern\'andez.
+The phase transition in a general class of Ising-type models is sharp.
+\emph{J. Stat. Phys.} \textbf{47} (1987), 343--374.
+\doi{10.1007/BF01007515}.
+
+\bibitem{Bau} R. Bauerschmidt.
+A simple method for finite range decomposition of quadratic forms and Gaussian fields.
+\emph{Probab. Theory Related Fields} \textbf{157} (2013), 817--845.
+\arx{1206.2212v3}.
+
+\bibitem{IsingI} C.-M. Chang, R. Liu, W.-J. Ma and F. Xu.
+From the 3D lattice Ising model to the Ising CFT.
+I. A non-Gaussian interacting quantum field theory.
+\hexref{2612.02172v1} (2026).
+
+\bibitem{IsingII} C.-M. Chang, R. Liu, W.-J. Ma and F. Xu.
+From the 3D lattice Ising model to the Ising CFT.
+II. A unique conformal field theory.
+\hexref{2612.03251v1} (2026).
+
+\bibitem{DGR} P. Duch, M. Gubinelli and P. Rinaldi.
+Parabolic stochastic quantisation of the fractional $\Phi^4_3$ model
+in the full subcritical regime.
+\emph{J. Eur. Math. Soc.} (2026), published online.
+\doi{10.4171/JEMS/1816}. \arx{2303.18112v5}.
+
+\bibitem{GPPS} T. S. Gunaratnam, C. Panagiotis, R. Panis and F. Severo.
+Random tangled currents for $\varphi^4$: translation invariant Gibbs measures
+and continuity of the phase transition.
+\emph{J. Eur. Math. Soc.} \textbf{28} (2026), 5343--5426.
+\doi{10.4171/JEMS/1647}. Numbering from \arx{2211.00319v2}.
+
+\bibitem{Ising} \emph{Construction of the three-dimensional Ising conformal field theory}.
+\hexref{2612.02399v2} (2026). Record contributor Tzu Chen Huang.
+
+\bibitem{LSW} M. Lohmann, G. Slade and B. C. Wallace.
+Critical two-point function for long-range $O(n)$ models below the upper critical dimension.
+\emph{J. Stat. Phys.} \textbf{169} (2017), 1132--1161.
+\arx{1705.08540v2}.
+
+\bibitem{MNO} S. Merigon, K.-H. Neeb and G. \'Olafsson.
+Integrability of unitary representations on reproducing kernel spaces.
+\emph{Represent. Theory} \textbf{19} (2015), 24--55.
+\arx{1406.2681v3}.
+
+\bibitem{OS} K. Osterwalder and R. Schrader.
+Axioms for Euclidean Green's functions II.
+With an appendix by S. Summers.
+\emph{Commun. Math. Phys.} \textbf{42} (1975), 281--305.
+\doi{10.1007/BF01608978}.
+
+\bibitem{PR} M. F. Paulos, S. Rychkov, B. C. van Rees and B. Zan.
+Conformal invariance in the long-range Ising model.
+\emph{Nucl. Phys. B} \textbf{902} (2016), 246--291.
+\arx{1509.00008}.
+
+\bibitem[P]{P} X. Sun.
+Conformal invariance of the critical three-dimensional long-range $\varphi^4$ field.
+Zenodo (2026), 52 pp. \doi{10.5281/zenodo.25648779}.
+\end{thebibliography}
+\end{document}
