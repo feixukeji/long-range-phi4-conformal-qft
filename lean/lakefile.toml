@@ -1,0 +1,14 @@
+name = "conformalQFT"
+version = "0.1.0"
+defaultTargets = ["ConformalQFT"]
+
+[leanOptions]
+autoImplicit = false
+relaxedAutoImplicit = false
+
+[[require]]
+name = "conformal"
+path = "phi4"
+
+[[lean_lib]]
+name = "ConformalQFT"

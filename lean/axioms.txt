@@ -1,0 +1,11 @@
+ConformalQFT: 891 modules, 11906 declarations, 9632 theorems
+ConformalPhi4: 1833 modules, 35461 declarations, 25332 theorems
+Violations: 0
+ConformalQFT.theorem1_1 : ∃ ν S e, ConformalQFT.Continuum ν S e ∧ ConformalQFT.ReflectionStatement ν e
+ConformalQFT.theorem1_2 : ∃ ν S e, ConformalQFT.Continuum ν S e ∧ ConformalQFT.ReconstructionStatement ν S e
+ConformalQFT.theorem1_3 : ∃ ν S e, ConformalQFT.Continuum ν S e ∧ ConformalQFT.LatticeStatement ν e
+ConformalQFT.main : ConformalQFT.MainStatement
+'ConformalQFT.theorem1_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConformalQFT.theorem1_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConformalQFT.theorem1_3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConformalQFT.main' depends on axioms: [propext, Classical.choice, Quot.sound]
